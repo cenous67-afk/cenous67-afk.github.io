@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BurmaldaClient | Профиль</title>
+<link rel="icon" href="https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/730/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body { font-family: 'Inter', system-ui, sans-serif; background: #0a0e14; }
+.btn-csgo { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.03); color: #8a93a8; transition: all 0.2s; text-decoration: none; cursor: pointer; }
+.btn-csgo:hover { background: rgba(255,255,255,0.08); color: #fff; transform: translateY(-1px); }
+.btn-csgo-primary { background: linear-gradient(135deg, #9b59b6, #8e44ad); color: #fff; border: none; box-shadow: 0 4px 20px rgba(155,89,182,0.3); }
+.btn-csgo-primary:hover { background: linear-gradient(135deg, #af7ac5, #9b59b6); box-shadow: 0 6px 30px rgba(155,89,182,0.4); }
+.text-purple { color: #9b59b6; }
+.bg-purple { background: #9b59b6; }
+.bg-purple/10 { background: rgba(155,89,182,0.1); }
+.border-purple/20 { border-color: rgba(155,89,182,0.2); }
+.bg-[#0d1018] { background: #0d1018; }
+.bg-[#0f141b] { background: #0f141b; }
+.bg-[rgba(10,12,16,0.95)] { background: rgba(10,12,16,0.95); }
+.border-[rgba(60,70,92,0.3)] { border-color: rgba(60,70,92,0.3); }
+.text-[#8a93a8] { color: #8a93a8; }
+
+.hero-bg-custom {
+    background-image: url('https://liquipedia.net/commons/images/thumb/f/f3/Csgo_mirage.jpg/600px-Csgo_mirage.jpg');
+    background-size: cover;
+    background-position: center;
+}
+.hero-overlay { background: linear-gradient(180deg, rgba(10,14,20,0.4) 0%, rgba(10,14,20,0.95) 100%); }
+.animate-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+html { scroll-behavior: smooth; }
+.icon-img { width: 100%; height: 100%; object-fit: contain; }
+.icon-wrapper { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.steam-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; background: linear-gradient(180deg, #1b2838, #171a21); color: #c7d5e0; border: 1px solid rgba(102,192,244,0.35); cursor: pointer; transition: all 0.2s ease; text-decoration: none; white-space: nowrap; }
+.steam-btn:hover { background: linear-gradient(180deg, #2a475e, #1b2838); border-color: rgba(102,192,244,0.7); color: #fff; box-shadow: 0 0 20px rgba(102,192,244,0.3); transform: translateY(-1px); }
+
+.profile-card { background: #15171e; border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; }
+.items { background: #15171e; border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; }
+.stat-tile { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; transition: all 0.2s; }
+.stat-tile:hover { border-color: rgba(155,89,182,0.4); }
+
+.social-icon { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); border-radius: 6px; color: #8a93a8; transition: all 0.2s; }
+.social-icon:hover { background: #9b59b6; color: white; }
+
+.match-win { border-left: 4px solid #4ade80; background: linear-gradient(90deg, rgba(74,222,128,0.05) 0%, transparent 100%); }
+.match-loss { border-left: 4px solid #ef4444; background: linear-gradient(90deg, rgba(239,68,68,0.05) 0%, transparent 100%); }
+
+.chart-line { fill: none; stroke: #9b59b6; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 8px rgba(155,89,182,0.6)); }
+.chart-area { fill: url(#gradientArea); stroke: none; opacity: 0.3; }
+
+.tile-bg-red {
+    background-image: linear-gradient(rgba(13,16,24,0.72), rgba(13,16,24,0.78)), url('images/red.png');
+    background-size: cover; background-position: center;
+    background-color: #0d1018;
+}
+.tile-bg-pomehi {
+    background-image: linear-gradient(rgba(13,16,24,0.70), rgba(13,16,24,0.76)), url('images/pomehi.png');
+    background-size: cover; background-position: center;
+    background-color: #0d1018;
+}
+.tile-bg-main {
+    background-image: linear-gradient(rgba(13,16,24,0.72), rgba(13,16,24,0.85)), url('images/background.jpg');
+    background-size: cover; background-position: center;
+    background-color: #0d1018;
+}
+
+/* Официальный значок FACEIT */
+.faceit-badge { width: 46px; height: 46px; object-fit: contain; filter: drop-shadow(0 2px 8px rgba(255,85,0,0.45)); }
+/* Иконка ранга 17 */
+.rank-icon { width: 52px; height: 52px; object-fit: contain; filter: drop-shadow(0 2px 8px rgba(255,85,0,0.45)); }
+
+/* Золотая галочка */
+.verified-check { width: 20px; height: 20px; flex-shrink: 0; fill: #FFD700; }
+
+/* Логотип команды */
+.team-logo { width: 56px; height: 56px; object-fit: contain; }
+.team-logo-fallback {
+    width: 56px; height: 56px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Rajdhani', sans-serif; font-weight: 900; font-size: 20px; color: #fff;
+}
+
+/* Вкладки */
+.tab-btn { flex: 1; text-align: center; padding: 10px 16px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #8a93a8; background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.2s; }
+.tab-btn:hover { color: #fff; }
+.tab-btn.active { color: #fff; border-bottom-color: #9b59b6; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Смена аватарки */
+.avatar-wrap { position: relative; width: 96px; height: 96px; cursor: pointer; }
+.avatar-wrap:hover .avatar-overlay { opacity: 1; }
+.avatar-overlay {
+    position: absolute; inset: 0; border-radius: 12px;
+    background: rgba(0,0,0,0.55);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.2s;
+    color: #fff; font-size: 11px; font-weight: 700;
+    pointer-events: none;
+}
+</style>
+</head>
+<body class="flex min-h-screen flex-col bg-[#0a0e14] text-[#8a93a8] antialiased">
+
+<!-- ШАПКА -->
+<header class="sticky top-0 z-40 border-b border-[rgba(60,70,92,0.3)] bg-[rgba(10,12,16,0.92)] backdrop-blur-md">
+  <div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4">
+    <a class="flex items-center gap-2.5 hover:opacity-80 transition-opacity shrink-0" href="#" onclick="switchView('main');return false;">
+      <div class="icon-wrapper flex h-8 w-8 items-center justify-center rounded-lg bg-purple/10 border border-purple/20">
+        <img src="images/burmalda.png" onerror="this.src='https://sun9-70.vkuserphoto.ru/s/v1/ig2/zkEosH6XD7x-aVjXAghrt3TDGE5LRLfKzywIxkpUgCa5XZwvvMIQC6Y9XYB749RDWsdfmtGEgFmhjQb8MPUTCAq0.jpg?quality=95&as=32x32&from=bu&u=hRCUXNWHecY3k1hydlIrWErV8gV7FgzlUG5pJY9Twbw&cs=640x0'" class="icon-img h-6 w-6" alt="BurmaldaClient">
+      </div>
+      <div class="hidden sm:flex items-center gap-2"><span class="text-sm font-bold uppercase tracking-widest text-white">Burmalda<span class="text-purple">Profile</span></span></div>
+    </a>
+    <nav class="hidden md:flex items-center gap-1">
+      <a class="btn-csgo text-sm" href="index.html">На главную</a>
+      <button class="btn-csgo text-sm" onclick="switchView('matches')">Последние матчи</button>
+      <a class="steam-btn" href="profile.html"><span>Профиль</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- СТРАНИЦА: НЕТ ПОСЛЕДНИХ МАТЧЕЙ -->
+<div id="view-matches" class="flex-1" style="display:none;">
+  <main class="flex-1 flex items-center justify-center min-h-[70vh]">
+    <div class="profile-card p-10 text-center max-w-md">
+      <div class="text-5xl mb-4">🎮</div>
+      <h1 class="text-xl font-bold text-white mb-2">Нет последних матчей</h1>
+      <p class="text-sm text-gray-500 mb-6">Ждите обновлений</p>
+      <button class="btn-csgo btn-csgo-primary" onclick="switchView('main')">Вернуться в профиль</button>
+    </div>
+  </main>
+</div>
+
+<div id="view-main" class="flex-1">
+  <main class="flex-1">
+    <section class="relative overflow-hidden hero-bg-custom min-h-screen">
+      <div class="hero-overlay absolute inset-0"></div>
+      <div class="pointer-events-none absolute inset-0">
+        <div class="absolute top-0 left-1/3 h-[5000px] w-[5000px] -translate-y-1/2 rounded-full bg-purple/5 blur-[1200px]"></div>
+      </div>
+
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-on-scroll visible">
+
+            <!-- ЛЕВАЯ КОЛОНКА: ПРОФИЛЬ -->
+            <div class="lg:col-span-3 space-y-6">
+                <div class="profile-card p-0 overflow-hidden relative tile-bg-main">
+                    <div class="h-32 w-full relative">
+                        <img src="images/background.jpg" onerror="this.src='https://liquipedia.net/commons/images/thumb/f/f3/Csgo_mirage.jpg/600px-Csgo_mirage.jpg'" class="w-full h-full object-cover opacity-60" alt="">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#15171e] to-transparent"></div>
+                    </div>
+
+                    <div class="px-6 pb-6 relative -mt-12">
+                        <div class="flex justify-between items-end mb-4">
+                            <!-- Аватар: клик — выбрать свою картинку -->
+                            <div class="avatar-wrap" onclick="document.getElementById('avatarInput').click();" title="Нажмите, чтобы сменить аватар">
+                                <img id="avatarImg" src="https://i.pinimg.com/236x/c1/af/1f/c1af1fa940d02f9acb521906af0f30b3.jpg" class="w-24 h-24 rounded-xl border-4 border-[#15171e] shadow-2xl object-cover bg-gray-800" alt="Аватар">
+                                <div class="avatar-overlay">Сменить 📷</div>
+                            </div>
+                            <input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="changeAvatar(this);">
+                            <!-- Значок FACEIT 10 уровня nice -->
+                            <img src="images/17.png"
+                                 class="faceit-badge" alt="FACEIT Level 10"
+                                 onerror="this.style.display='none';document.getElementById('lvl10-fallback').style.display='block';">
+                            <svg id="lvl10-fallback" class="faceit-badge" viewBox="0 0 64 64" style="display:none;">
+                                <defs>
+                                    <linearGradient id="fG10" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#ff9a1f"/><stop offset="100%" stop-color="#ff5500"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M8 6 H56 V34 L32 58 L8 34 Z" fill="url(#fG10)" stroke="url(#fG10)" stroke-width="8" stroke-linejoin="round"/>
+                                <text x="32" y="30" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="24" font-weight="900" fill="#fff">10</text>
+                            </svg>
+                        </div>
+
+                        <div class="mb-1">
+                            <span class="text-purple font-black text-sm tracking-wider mr-2">[SVINTUS.PRO]</span>
+                        </div>
+                        <h1 id="profileNick" class="text-2xl font-bold text-white mb-1 flex items-center gap-1.5">
+    s1veexz
+    <svg class="verified-check" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.5 14.5l-4-4L8 11l2.5 2.5L16 8l1.5 1.5-7 7z"/></svg>
+</h1>
+
+                        <p class="text-xs text-gray-500 mb-6">Россия • Last online: Now</p>
+
+                        <div class="mb-6">
+                            <button type="button" id="reg-btn" class="px-8 py-3.5 text-sm font-bold uppercase tracking-wide flex items-center gap-2 rounded-xl w-full justify-center transition-all duration-200" onclick="validateAndRegister()">
+                  Добавить в друзья
+                </button>
+							<button class="btn-csgo w-full justify-center text-sm text-red-400 hover:text-red-300 border-red-500/20 hover:border-red-500/40" onclick="openDeleteModal()">Удалить аккаунт</button>
+                        </div>
+
+                        <div class="flex justify-between gap-2 pt-4 border-t border-white/5">
+                            <a href="discord.gg/invite/" class="social-icon" title="Discord">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                            </a>
+                            <a href="https://steamcommunity.com/id/saveexx" class="social-icon" title="Steam">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.979 0C5.629 0 .412 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.523 4.523-4.523 2.494 0 4.523 2.028 4.523 4.523s-2.029 4.523-4.523 4.523h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 12-5.373 12-12S18.606 0 11.979 0z"/></svg>
+                            </a>
+                            <a href="t.me/chmonyasq" class="social-icon" title="Telegram">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 11.944 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА -->
+            <div class="lg:col-span-9 space-y-6">
+
+                <!-- ВКЛАДКИ: СТАТИСТИКА / КОМАНДЫ -->
+                <div class="profile-card overflow-hidden">
+                    <div class="flex border-b border-white/5">
+                        <button class="tab-btn active" id="tab-stats" onclick="switchTab('stats')">Статистика</button>
+                        <button class="tab-btn" id="tab-teams" onclick="switchTab('teams')">Команды</button>
+						<button class="tab-btn" id="inventory" onclick="switchTab('inventory')">Инвентарь</button>
+                    </div>
+                </div>
+				
+				<!-- Модалка удаления аккаунта -->
+<div id="deleteOverlay" style="position:fixed;inset:0;background:rgba(4,6,12,0.85);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px;" onclick="closeDeleteModal(event)">
+  <div class="profile-card p-8 max-w-sm w-full text-center" onclick="event.stopPropagation()">
+    <div class="text-4xl mb-3">🗑️</div>
+    <h3 class="text-lg font-bold text-white mb-2">Удалить аккаунт?</h3>
+    <p class="text-sm text-gray-500 mb-4">Профиль и данные аккаунта <span id="delNick" class="text-white font-bold"></span> будут удалены безвозвратно.</p>
+    <input type="text" id="delConfirmInput" placeholder="Введите ник для подтверждения" class="w-full bg-[#0a0d12] border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm mb-1 outline-none focus:border-red-500/60 transition-all">
+    <div id="delError" class="text-xs text-red-400 mb-3" style="display:none;">Ник не совпадает</div>
+    <div class="flex gap-2">
+      <button class="btn-csgo flex-1 justify-center text-sm" onclick="closeDeleteModal()">Отмена</button>
+      <button class="btn-csgo flex-1 justify-center text-sm" style="background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border:none;" onclick="confirmDelete()">Удалить</button>
+    </div>
+  </div>
+</div>
+
+
+                <!-- ПАНЕЛЬ: СТАТИСТИКА -->
+                <div class="tab-panel active space-y-6" id="panel-stats">
+
+                    <!-- КАРТОЧКА ГРАФИКА -->
+                    <div class="profile-card p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h2 class="text-xl font-bold text-white">Прогресс CS:GO</h2>
+                                <p class="text-sm text-gray-500">Last 30 matches • 1000 on last match</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-purple">1,000</div>
+                                <div class="text-xs text-green-400">▲ Top 1%</div>
+                            </div>
+                        </div>
+
+                        <!-- РАНГ 17 + 1.9 UPDATE -->
+                        <div class="flex items-stretch gap-4 mb-4">
+                            <!-- Плитка ранга 17 (иконка images/17.jpg) -->
+                            <div class="tile-bg-pomehi rounded-lg border border-white/5 p-3 flex flex-col items-center justify-center shrink-0 w-28">
+                                <img src="images/none.webp"
+                                     class="rank-icon" alt="Ранг 17"
+                                     onerror="this.style.display='none';document.getElementById('r17-fallback').style.display='block';">
+                                <svg id="r17-fallback" class="rank-icon" viewBox="0 0 64 64" style="display:none;">
+                                    <defs>
+                                        <linearGradient id="fG17" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#ff9a1f"/><stop offset="100%" stop-color="#ff5500"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M8 6 H56 V34 L32 58 L8 34 Z" fill="url(#fG17)" stroke="url(#fG17)" stroke-width="8" stroke-linejoin="round"/>
+                                    <text x="32" y="30" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="24" font-weight="900" fill="#fff">17</text>
+                                </svg>
+                                <div class="text-[10px] text-gray-400 uppercase tracking-widest mt-2 font-bold">Ранг</div>
+                            </div>
+                            <!-- Плитка 1.9 Update с иконкой 10 уровня -->
+                            <div class="tile-bg-red rounded-lg border border-white/5 p-3 flex-1 flex items-center gap-4">
+                                <img src="images/17.png"
+                                     class="faceit-badge" alt="FACEIT Level 10">
+                                <div>
+                                    <div class="text-white font-bold text-sm">1.9 Update</div>
+                                    <div class="text-xs text-gray-500">1000 ELO</div>
+                                </div>
+                                <div class="ml-auto text-right">
+                                    <div class="text-xs text-gray-400">Matchmaking</div>
+                                    <div class="text-sm font-bold text-white">#1</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- КОММЫ ЗДЕСЬ -->
+                        <div class="w-full h-64 bg-[#0a0d12] rounded-lg border border-white/5 relative overflow-hidden">
+                            <div class="absolute top-3 right-3 flex items-center gap-2 z-10">
+                                <div class="bg-[rgba(74,222,128,0.12)] border border-green-500/30 rounded-md px-2.5 py-1 flex items-center gap-1">
+                                    <span class="text-green-400 font-bold text-xs">W</span>
+                                    <span class="text-white font-bold text-xs">0</span>
+                                </div>
+                                <div class="bg-[rgba(239,68,68,0.12)] border border-red-500/30 rounded-md px-2.5 py-1 flex items-center gap-1">
+                                    <span class="text-red-400 font-bold text-xs">L</span>
+                                    <span class="text-white font-bold text-xs">0</span>
+                                </div>
+                            </div>
+
+                            <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+                                <defs>
+                                    <linearGradient id="gradientArea" x1="0" x2="0" y1="0" y2="1">
+                                        <stop offset="0%" stop-color="#9b59b6" stop-opacity="0.5"/>
+                                        <stop offset="100%" stop-color="#9b59b6" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+                                <path class="chart-area" d="M0,100 L0,60 Q10,50 20,55 T40,40 T60,30 T80,20 T100,10 L100,100 Z" />
+                                <path class="chart-line" d="M0,60 Q10,50 20,55 T40,40 T60,30 T80,20 T100,10" vector-effect="non-scaling-stroke" />
+                            </svg>
+
+                            <div class="absolute bottom-[10%] right-0 w-3 h-3 bg-purple rounded-full border-2 border-[#0a0d12] shadow-[0_0_10px_#9b59b6]"></div>
+                        </div>
+                    </div>
+
+                    <!-- СТАТИСТИКА ПЛИТКАМИ -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="stat-tile p-4 text-center">
+                            <div class="flex items-center justify-center gap-2 mb-1">
+                                <div class="text-3xl font-black text-gray-500">1.00</div>
+                            </div>
+                            <div class="text-xs text-gray-500 uppercase font-bold tracking-wider">K/D</div>
+                        </div>
+                        <div class="stat-tile p-4 text-center">
+                            <div class="text-3xl font-black text-white mb-1">0%</div>
+                            <div class="text-xs text-gray-500 uppercase font-bold tracking-wider">Win Rate</div>
+                        </div>
+                        <div class="stat-tile p-4 text-center">
+                            <div class="text-3xl font-black text-white mb-1">0%</div>
+                            <div class="text-xs text-gray-500 uppercase font-bold tracking-wider">Headshot %</div>
+                        </div>
+                        <div class="stat-tile p-4 text-center">
+                            <div class="text-3xl font-black text-white mb-1">0</div>
+                            <div class="text-xs text-gray-500 uppercase font-bold tracking-wider">Матчей</div>
+                        </div>
+                    </div>
+
+                    <!-- ПОСЛЕДНИЕ МАТЧИ -->
+                    <div class="profile-card overflow-hidden">
+                        <div class="p-4 border-b border-white/5 bg-white/[0.02] flex justify-between items-center">
+                            <h3 class="text-white font-bold text-sm uppercase">История матчей CS:GO</h3>
+                        </div>
+                        <div class="divide-y divide-white/5">
+                            <div class="match-win p-4 flex items-center justify-between hover:bg-white/5 transition-colors">
+                                <div class="flex items-center gap-4">
+                                    <div class="font-black text-blue-500 text-lg w-8">D</div>
+                                    <div>
+                                        <div class="text-white font-medium text-sm">Default</div>
+                                        <div class="text-xs text-gray-500">5v5 (Калибровка) • ? часов назад</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-8">
+                                    <div class="text-right hidden sm:block">
+                                        <div class="text-xs text-gray-500">Счет</div>
+                                        <div class="text-white font-bold text-sm">0 : 0</div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-xs text-gray-500">K/D</div>
+                                        <div class="text-white font-bold text-sm">0 / 0 / 0</div>
+                                    </div>
+                                    <div class="text-right w-16">
+                                        <div class="text-xs text-gray-500">ELO</div>
+                                        <div class="text-blue-400 font-bold text-sm">0</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ПАНЕЛЬ: КОМАНДЫ -->
+                <div class="tab-panel space-y-4" id="panel-teams">
+                    <!-- SVINTUS.PRO -->
+                    <div class="profile-card p-5 flex items-center gap-4">
+                        <img src="images/zapret.png"
+                             onerror="this.style.display='none';document.getElementById('svp-fb').style.display='flex';"
+                             class="team-logo rounded-xl bg-white/5 p-1" alt="None">
+                        <div id="svp-fb" class="team-logo-fallback bg-purple" style="display:none;"></div>
+                        <div>
+                            <div class="text-white font-bold text-lg">Команд пока что нет, данная функция в разработке</div>
+                            <div class="text-xs text-gray-500">CS:GO • World • 0 игроков</div>
+                        </div>
+                        <div class="ml-auto text-right">
+                            <div class="text-xs text-gray-400">Средний ELO команды</div>
+                            <div class="text-sm font-bold text-purple">0</div>
+                        </div>
+                    </div>
+                </div>
+				<!-- ПАНЕЛЬ: ИНВЕНТАРЬ -->
+				<div class="tab-panel space-y-4" id="panel-inventory">
+					<div class="items p-6 relative">
+						<!-- Верхняя панель управления -->
+						<div class="flex justify-between items-center mb-6 border-b border-white/5 pb-4">
+							<div>
+								<h3 class="text-white font-bold text-lg flex items-center gap-2">
+									<img src="images/cases.png" class="w-6 h-6 opacity-80" alt="">
+									Инвентарь CS:GO
+								</h3>
+								<p class="text-xs text-gray-500 mt-1">Загрузите файл inventory.txt для отображения</p>
+							</div>
+							
+							<!-- Кнопка загрузки файла -->
+							<label class="btn-csgo btn-csgo-primary cursor-pointer hover:scale-105 transition-transform">
+								<span>📂 Выбрать файл</span>
+								<input type="file" id="invFileInput" accept=".txt,.vdf" class="hidden" onchange="handleInventoryUpload(this)">
+							</label>
+						</div>
+
+						<!-- Статус загрузки -->
+						<div id="inv-status-msg" class="text-center py-10 text-gray-500 text-sm hidden">
+							Обработка файла...
+						</div>
+
+						<!-- Сетка предметов -->
+						<div id="inventory-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 min-h-[200px]">
+							<!-- Сюда скрипт вставит предметы -->
+							<div class="col-span-full flex flex-col items-center justify-center py-12 text-gray-600 border-2 border-dashed border-white/5 rounded-xl">
+								<svg class="w-12 h-12 mb-3 opacity-20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+								<span class="text-sm">Файл не выбран</span>
+							</div>
+						</div>
+					</div>
+				</div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="toastContainer" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;"></div>
+  </main>
+</div>
+
+<!-- ПОДВАЛ -->
+<footer class="mt-auto border-t border-[rgba(60,70,92,0.3)] bg-[rgba(10,12,16,0.95)] backdrop-blur-sm">
+  <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-center gap-3 text-xs text-[#8a93a8]">
+      <span class="font-bold uppercase tracking-wider text-white">Burmalda<span class="text-purple">Client</span></span>
+      <span class="text-white/20">|</span>
+      <span class="text-[#8a93a8]/60">CS:GO Legacy</span>
+    </div>
+    <div class="text-xs text-[#8a93a8]/40">© 2026 BurmaldaClient</div>
+  </div>
+</footer>
+
+<script>
+function switchView(name){
+  const main=document.getElementById('view-main');
+  const matches=document.getElementById('view-matches');
+  if(name==='matches'){
+    main.style.display='none';
+    matches.style.display='block';
+  } else {
+    matches.style.display='none';
+    main.style.display='block';
+  }
+  window.scrollTo({top:0});
+}
+function switchTab(name){
+  document.getElementById('tab-stats').classList.toggle('active', name==='stats');
+  document.getElementById('tab-teams').classList.toggle('active', name==='teams');
+  document.getElementById('inventory').classList.toggle('active', name==='inventory');
+  document.getElementById('panel-stats').classList.toggle('active', name==='stats');
+  document.getElementById('panel-teams').classList.toggle('active', name==='teams');
+}
+
+// ===== БАЗА ИГРОКОВ — правите только тут =====
+const PLAYERS_DB = {
+  "s1veexz": {
+    "stats": {
+      "clan": "[SVINTUS.PRO]",
+      "country": "Россия",
+      "elo": 2450,
+      "rank": "17",
+      "kd": "1.42",
+      "winrate": "58%",
+      "hs": "55%",
+      "matches": 184
+    },
+    "history": [
+      { "map": "Mirage",  "mode": "5v5 (Калибровка)", "score": "16 : 12", "kd": "24 / 18 / 2", "elo": 25,  "result": "W", "date": "2026-11-03T20:30:00" },
+      { "map": "Vertigo", "mode": "5v5 (Калибровка)", "score": "16 : 10", "kd": "32 / 20 / 4", "elo": 26,  "result": "W", "date": "2026-11-03T18:00:00" },
+      { "map": "Inferno", "mode": "5v5 (Калибровка)", "score": "14 : 16", "kd": "19 / 22 / 5", "elo": -20, "result": "L", "date": "2026-11-02T21:00:00" }
+    ]
+  },
+  "Perfecto": {
+    "stats": { "clan": "[SVINTUS.PRO]", "country": "Россия", "elo": 1984, "rank": "43", "kd": "1.15", "winrate": "51%", "hs": "48%", "matches": 121 },
+    "history": []
+  }
+};
+
+
+// ===== ЛОГИКА — после вставки не трогать =====
+const NICK = new URLSearchParams(location.search).get('player') || 's1veexz';
+const $ = id => document.getElementById(id);
+const set = (id, text) => { const el = $(id); if (el) el.textContent = text; };
+
+function timeAgo(iso) {
+  const h = Math.floor((Date.now() - new Date(iso).getTime()) / 3600000);
+  if (h < 1) return 'только что';
+  if (h < 24) return h + ' ' + (h % 10 === 1 && h !== 11 ? 'час' : h % 10 <= 4 ? 'часа' : 'часов') + ' назад';
+  if (h < 48) return 'Вчера';
+  return new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+}
+
+function renderHistory(list) {
+  const box = $('match-list');
+  if (!box) return;
+  const empty = $('empty-state');
+  if (!list.length) {
+    if (empty) empty.style.display = '';
+    box.style.display = 'none';
+    return;
+  }
+  if (empty) empty.style.display = 'none';
+  box.innerHTML = list.map(m => {
+    const win = (m.result || '').toUpperCase() === 'W';
+    const elo = parseInt(m.elo, 10) || 0;
+    return `
+      <div class="match-row">
+        <span class="match-result ${win ? 'win' : 'lose'}">${win ? 'W' : 'L'}</span>
+        <div class="match-info">
+          <div class="match-map">${m.map}</div>
+          <div class="match-meta">${m.mode} • ${timeAgo(m.date)}</div>
+        </div>
+        <div class="match-cell"><span class="cell-label">Счет</span><span>${m.score}</span></div>
+        <div class="match-cell"><span class="cell-label">K/D</span><span>${m.kd}</span></div>
+        <div class="match-cell"><span class="cell-label">ELO</span>
+          <span class="${elo >= 0 ? 'elo-up' : 'elo-down'}">${elo >= 0 ? '+' + elo : elo}</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+(async () => {
+  const p = PLAYERS_DB[NICK];
+  if (!p) return;
+  const s = p.stats || {}, history = p.history || [];
+
+  set('clan', s.clan || '');
+  set('nick', NICK);
+  set('country', s.country || '');
+  set('last-online', 'Last online: Now');
+  set('elo', (s.elo || 0).toLocaleString('ru-RU'));
+  set('rank', s.rank || '');
+  set('stat-kd', s.kd || '—');
+  set('stat-winrate', s.winrate || '—');
+  set('stat-hs', s.hs || '—');
+  set('stat-matches', s.matches || 0);
+
+  let w = 0, l = 0;
+  history.forEach(m => (m.result || '').toUpperCase() === 'W' ? w++ : l++);
+  set('streak-w', 'W' + w);
+  set('streak-l', 'L' + l);
+  set('last-match-elo', (history[0] ? history[0].elo : '—') + ' on last match');
+
+  const fill = $('elo-progress-fill');
+  if (fill) fill.style.width = Math.min(100, (s.elo || 0) / 25) + '%';
+
+  renderHistory(history);
+})();
+
+/* ==========================================
+   ЛОГИКА ЧТЕНИЯ INVENTORY.TXT (CSGO GC FORMAT)
+   ========================================== */
+
+// НАСТРОЙКИ: Укажите здесь базовый путь к картинкам на вашем GitHub
+// Пример: если картинка AK-47 | Redline (ID 229) лежит по адресу https://ваш-сайт.github.io/images/skins/229.png
+const GITHUB_IMAGES_BASE = 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en'; 
+// Если картинки локальные, используйте: '/images/skins/'
+
+// Карта редкостей (ID -> Цвет)
+const RARITY_COLORS = {
+    '1': '#b0c3d9', // Consumer (White)
+    '2': '#5e98d9', // Industrial (Light Blue)
+    '3': '#4b69ff', // Mil-Spec (Blue)
+    '4': '#8847ff', // Restricted (Purple)
+    '5': '#d32ce6', // Classified (Pink)
+    '6': '#eb4b4b', // Covert (Red)
+    '7': '#e4ae39'  // Gold (Knife/Gloves)
+};
+
+// Названия оружия по DefIndex (упрощенно, можно расширить)
+const WEAPON_NAMES = {
+    '1': 'Desert Eagle', '2': 'Dual Berettas', '3': 'Five-SeveN', '4': 'Glock-18', 
+    '7': 'AK-47', '8': 'AUG', '9': 'AWP', '10': 'FAMAS', '11': 'G3SG1', 
+    '13': 'Galil AR', '14': 'M249', '16': 'M4A4', '17': 'MAC-10', '19': 'P90',
+    '23': 'MP5-SD', '24': 'UMP-45', '25': 'XM1014', '26': 'PP-Bizon', 
+    '27': 'Mag-7', '28': 'Negev', '29': 'Sawed-Off', '30': 'Tec-9', 
+    '32': 'P2000', '33': 'MP7', '34': 'MP9', '35': 'Nova', '36': 'P250', 
+    '38': 'SCAR-20', '39': 'SG 553', '40': 'SSG 08', '60': 'M4A1-S', '61': 'USP-S', '63': 'CZ75-Auto',
+    '500': 'Bayonet', '503': 'Flip Knife', '505': 'Gut Knife', '506': 'Karambit', '507': 'M9 Bayonet',
+    '508': 'Huntsman', '509': 'Falchion', '512': 'Bowie', '514': 'Butterfly', '515': 'Shadow Daggers'
+};
+
+// Парсер формата Valve KeyValues
+function parseKV(text) {
+    let i = 0;
+    const len = text.length;
+    
+    function skipWS() {
+        while (i < len && /\s/.test(text[i])) i++;
+        if (text[i] === '/' && text[i+1] === '/') { while(i<len && text[i]!=='\n') i++; skipWS(); }
+    }
+    
+    function readString() {
+        skipWS();
+        if (i >= len || text[i] !== '"') return null;
+        i++; 
+        let s = '';
+        while (i < len && text[i] !== '"') {
+            if (text[i] === '\\' && i+1 < len) { s += text[i+1]; i+=2; }
+            else { s += text[i]; i++; }
+        }
+        i++; 
+        return s;
+    }
+    
+    function readValue() {
+        skipWS();
+        if (i >= len) return null;
+        if (text[i] === '{') {
+            i++;
+            const obj = {};
+            while (i < len) {
+                skipWS();
+                if (text[i] === '}') { i++; return obj; }
+                const key = readString();
+                if (!key) break;
+                obj[key] = readValue();
+            }
+            return obj;
+        }
+        return readString();
+    }
+    return readValue();
+}
+
+// Обработчик загрузки файла
+function handleInventoryUpload(input) {
+    const file = input.files[0];
+    if (!file) return;
+
+    const statusEl = document.getElementById('inv-status-msg');
+    const gridEl = document.getElementById('inventory-grid');
+    
+    statusEl.classList.remove('hidden');
+    statusEl.textContent = 'Чтение файла...';
+    gridEl.innerHTML = '';
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const text = e.target.result;
+            const data = parseKV(text);
+            
+            // Ищем узел items (рекурсивно)
+            let itemsObj = null;
+            function findItems(obj) {
+                if (!obj || typeof obj !== 'object') return null;
+                if (obj.items || obj.Items) return obj.items || obj.Items;
+                for (let k in obj) {
+                    const res = findItems(obj[k]);
+                    if (res) return res;
+                }
+                return null;
+            }
+            
+            itemsObj = findItems(data);
+            
+            if (!itemsObj) throw new Error("Структура items не найдена");
+            
+            const itemsArray = Object.values(itemsObj).filter(x => x && typeof x === 'object');
+            renderInventoryItems(itemsArray);
+            
+            statusEl.classList.add('hidden');
+        } catch (err) {
+            console.error(err);
+            statusEl.textContent = 'Ошибка парсинга: ' + err.message;
+            gridEl.innerHTML = `<div class="col-span-full text-red-500 text-center">Ошибка чтения файла</div>`;
+        }
+    };
+    reader.readAsText(file);
+}
+
+// Отрисовка предметов
+function renderInventoryItems(items) {
+    const gridEl = document.getElementById('inventory-grid');
+    if (!items.length) {
+        gridEl.innerHTML = '<div class="col-span-full text-center text-gray-500">Предметов не найдено</div>';
+        return;
+    }
+
+    // Ограничим вывод 50 предметами для скорости, если их тысячи
+    const displayList = items.slice(0, 50); 
+
+    gridEl.innerHTML = displayList.map(item => {
+        const defIndex = item.def_index || item.DefIndex || '0';
+        const attributes = item.attributes || item.Attributes || {};
+        
+        // Paint Index (ID скина) обычно лежит в атрибуте "6" или "paintindex"
+        let paintIndex = attributes['6'] || attributes.paintindex || attributes.PaintIndex;
+        if (paintIndex && typeof paintIndex === 'object') paintIndex = paintIndex.value || Object.values(paintIndex)[0]; // Иногда бывает объектом
+        
+        const rarity = item.rarity || '1';
+        const color = RARITY_COLORS[rarity] || '#b0c3d9';
+        
+        // Формируем имя
+        let weaponName = WEAPON_NAMES[defIndex] || `Weapon #${defIndex}`;
+        let skinName = paintIndex ? `Skin ID: ${paintIndex}` : 'Base';
+        
+        // Формируем ссылку на картинку
+        // Предполагаем, что картинки называются по paint_index.png
+        // Если paintIndex нет, ставим заглушку
+        let imgUrl = 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbH5g_u4sPnhxlbNvLOz0b2sxfX-Qw5kMgB9vrOyJg502_b3fzhQ69SzkY7FwqalYuqClDMEsJMj0uyT8In9nAzt_RZsYzv6ctSWJgM5YFmD_gK9w-u518S5u52bzXFjuCgm-z-DyBCwg05SLrs4l_qfRxs/360fx360f'; // Default
+        
+        if (paintIndex) {
+             // ВАЖНО: Здесь формируется путь к картинке на GitHub
+             // Убедитесь, что файлы называются именно так (например, 123.png)
+             imgUrl = `${GITHUB_IMAGES_BASE}${paintIndex}.png`;
+             
+             // Добавляем обработчик ошибки, чтобы если картинки нет на гитхабе, была заглушка
+             imgUrl = imgUrl.replace(' ', '%20');
+        }
+
+        return `
+        <div class="group relative bg-[#15171e] border border-white/5 rounded-xl overflow-hidden hover:border-purple/50 transition-all duration-300 hover:-translate-y-1">
+            <!-- Полоска редкости -->
+            <div class="absolute top-0 left-0 w-full h-1" style="background: ${color}"></div>
+            
+            <!-- Картинка -->
+            <div class="aspect-square bg-gradient-to-b from-white/5 to-transparent p-4 flex items-center justify-center relative">
+                <img src="${imgUrl}" 
+                     class="max-w-full max-h-full drop-shadow-lg transform group-hover:scale-110 transition-transform duration-500" 
+                     alt="${skinName}"
+                     onerror="this.src='https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbH5g_u4sPnhxlbNvLOz0b2sxfX-Qw5kMgB9vrOyJg502_b3fzhQ69SzkY7FwqalYuqClDMEsJMj0uyT8In9nAzt_RZsYzv6ctSWJgM5YFmD_gK9w-u518S5u52bzXFjuCgm-z-DyBCwg05SLrs4l_qfRxs/360fx360f'">
+                
+                <!-- Бейдж DefIndex -->
+                <div class="absolute bottom-2 right-2 bg-black/60 backdrop-blur px-2 py-0.5 rounded text-[10px] font-mono text-gray-300 border border-white/10">
+                    #${defIndex}
+                </div>
+            </div>
+            
+            <!-- Инфо -->
+            <div class="p-3 border-t border-white/5 bg-[#0f1218]">
+                <div class="text-xs font-bold text-white truncate" title="${weaponName}">${weaponName}</div>
+                <div class="text-[10px] text-gray-400 truncate mt-0.5" title="Paint Index: ${paintIndex || 'None'}">
+                    ${paintIndex ? 'Custom Skin' : 'Base Grade'}
+                </div>
+            </div>
+        </div>
+        `;
+    }).join('');
+}
+
+/* === Смена аватарки === */
+function changeAvatar(input){
+  if(!input.files || !input.files[0]) return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    document.getElementById('avatarImg').src=e.target.result;
+    try { localStorage.setItem('burmalda_avatar', e.target.result); } catch(err){}
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+/* Загружаем сохранённую аватарку при открытии страницы */
+(function(){
+  try {
+    const saved=localStorage.getItem('burmalda_avatar');
+    if(saved) document.getElementById('avatarImg').src=saved;
+  } catch(err){}
+})();
+
+/* === Ник из регистрации === */
+(function(){
+  try {
+    const nick = localStorage.getItem('burmalda_nickname') || localStorage.getItem('burmalda_current');
+    if(nick) document.getElementById('profileNick').childNodes[0].nodeValue = nick;
+  } catch(err){}
+})();
+
+/* === Удаление аккаунта (надёжная версия) === */
+
+// showToast с запасной версией, если в профиле её не было
+if (typeof showToast !== 'function') {
+  window.showToast = function(msg){
+    const c = document.getElementById('toastContainer');
+    if(!c) return;
+    const el = document.createElement('div');
+    el.style.cssText = 'background:#0f141bfa;border:1px solid rgba(155,89,182,.5);padding:12px 24px;font-size:13px;color:#e0dbd0;box-shadow:0 8px 32px rgba(0,0,0,.6);font-family:Rajdhani,sans-serif;font-weight:600;pointer-events:auto;border-radius:8px;';
+    el.textContent = msg;
+    c.appendChild(el);
+    setTimeout(()=>el.remove(), 3000);
+  };
+}
+
+// Ник берём из localStorage, а если его нет — из заголовка профиля
+function getCurrentNick(){
+  try {
+    return localStorage.getItem('burmalda_current')
+        || localStorage.getItem('burmalda_nickname')
+        || (document.getElementById('profileNick')
+            ? document.getElementById('profileNick').childNodes[0].nodeValue.trim()
+            : '');
+  } catch(e){ return ''; }
+}
+
+function openDeleteModal(){
+  const nick = getCurrentNick();
+  document.getElementById('delNick').textContent = nick || '(ник неизвестен)';
+  document.getElementById('deleteOverlay').style.display = 'flex';
+  document.getElementById('delConfirmInput').value = '';
+  document.getElementById('delError').style.display = 'none';
+}
+function closeDeleteModal(e){
+  if(e && e.target && e.target.id !== 'deleteOverlay') return;
+  document.getElementById('deleteOverlay').style.display = 'none';
+}
+document.addEventListener('keydown', function(e){
+  const ov = document.getElementById('deleteOverlay');
+  if(e.key === 'Escape' && ov && ov.style.display === 'flex') ov.style.display = 'none';
+});
+
+function confirmDelete(){
+  const typed = document.getElementById('delConfirmInput').value.trim();
+  const err = document.getElementById('delError');
+  const nick = getCurrentNick();
+
+  if(!nick){
+    err.textContent = 'Ник не определён — введи ник, который хочешь удалить';
+    err.style.display = 'block';
+    return;
+  }
+  if(typed !== nick){
+    err.textContent = 'Ник не совпадает';
+    err.style.display = 'block';
+    return;
+  }
+
+  let users = {};
+  try { users = JSON.parse(localStorage.getItem('burmalda_users') || '{}'); } catch(e){ users = {}; }
+  delete users[nick];
+
+  try {
+    localStorage.setItem('burmalda_users', JSON.stringify(users));
+    localStorage.removeItem('burmalda_current');
+    localStorage.removeItem('burmalda_nickname');
+    localStorage.removeItem('burmalda_avatar');
+  } catch(e){}
+
+  document.getElementById('deleteOverlay').style.display = 'none';
+  showToast('Аккаунт удалён. До встречи!');
+  setTimeout(() => { window.location.href = 'register.html'; }, 1200);
+}
+
+
+
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.animate-on-scroll').forEach(el=> observer.observe(el));
+</script>
+</body>
+</html>

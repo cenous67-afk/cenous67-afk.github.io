@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BurmaldaClient | Регистрация</title>
+<link rel="icon" href="https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/730/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body { font-family: 'Inter', system-ui, sans-serif; background: #0a0e14; }
+.btn-csgo { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.03); color: #8a93a8; transition: all 0.2s; text-decoration: none; cursor: pointer; }
+.btn-csgo:hover { background: rgba(255,255,255,0.08); color: #fff; transform: translateY(-1px); }
+.btn-csgo-primary { background: linear-gradient(135deg, #9b59b6, #8e44ad); color: #fff; border: none; box-shadow: 0 4px 20px rgba(155,89,182,0.3); }
+.btn-csgo-primary:hover { background: linear-gradient(135deg, #af7ac5, #9b59b6); box-shadow: 0 6px 30px rgba(155,89,182,0.4); }
+.text-purple { color: #9b59b6; }
+.bg-purple { background: #9b59b6; }
+.bg-purple/10 { background: rgba(155,89,182,0.1); }
+.bg-purple/5 { background: rgba(155,89,182,0.05); }
+.border-purple/20 { border-color: rgba(155,89,182,0.2); }
+.border-purple/30 { border-color: rgba(155,89,182,0.3); }
+.border-purple/40 { border-color: rgba(155,89,182,0.4); }
+.bg-[#0d1018] { background: #0d1018; }
+.bg-[#0f141b] { background: #0f141b; }
+.bg-[#0a0d12] { background: #0a0d12; }
+.bg-[#15171e] { background: #15171e; }
+.bg-[rgba(10,12,16,0.95)] { background: rgba(10,12,16,0.95); }
+.border-[rgba(60,70,92,0.3)] { border-color: rgba(60,70,92,0.3); }
+.text-[#8a93a8] { color: #8a93a8; }
+.text-[#8a93a8]/60 { color: rgba(138,147,168,0.6); }
+.text-[#8a93a8]/70 { color: rgba(138,147,168,0.7); }
+.text-[#5a6275] { color: #5a6275; }
+.border-white/5 { border-color: rgba(255,255,255,0.05); }
+.border-white/10 { border-color: rgba(255,255,255,0.1); }
+.border-white/20 { border-color: rgba(255,255,255,0.2); }
+.bg-white/[0.03] { background: rgba(255,255,255,0.03); }
+.bg-white/10 { background: rgba(255,255,255,0.1); }
+.hero-bg { background-image: url('https://clan.fastly.steamstatic.com/images//3381077/d248ae7370e1fc5337dc8ad3cb15ecafc4e8abc6.png'); background-size: cover; background-position: center; background-blend-mode: overlay; }
+.hero-overlay { background: linear-gradient(180deg, rgba(10,14,20,0.4) 0%, rgba(10,14,20,0.85) 70%, rgba(10,14,20,1) 100%); }
+.glow-purple { box-shadow: 0 0 60px rgba(155,89,182,0.15); }
+.card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.card-hover:hover { transform: translateY(-4px); border-color: rgba(155,89,182,0.3); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+.gradient-text { background: linear-gradient(135deg, #9b59b6, #c39bd3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.animate-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+.delay-100 { transition-delay: 100ms; }
+html { scroll-behavior: smooth; }
+.icon-img { width: 100%; height: 100%; object-fit: contain; }
+.icon-wrapper { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+
+.steam-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; background: linear-gradient(180deg, #1b2838, #171a21); color: #c7d5e0; border: 1px solid rgba(102,192,244,0.35); cursor: pointer; transition: all 0.2s ease; text-decoration: none; white-space: nowrap; }
+.steam-btn:hover { background: linear-gradient(180deg, #2a475e, #1b2838); border-color: rgba(102,192,244,0.7); color: #fff; box-shadow: 0 0 20px rgba(102,192,244,0.3); transform: translateY(-1px); }
+.steam-btn img { width: 18px; height: 18px; display: block; }
+
+.techworks-overlay { position: fixed; inset: 0; background: rgba(4,6,12,0.85); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 9999; padding: 16px; }
+.techworks-overlay.open { display: flex; }
+.techworks-modal { max-width: 420px; width: 100%; background: #15172e; border: 1px solid rgba(155,89,182,0.15); border-radius: 16px; padding: 28px 24px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.8); animation: techworksIn 0.3s cubic-bezier(0.17,0.67,0.12,0.99); }
+@keyframes techworksIn { from { transform: translateY(20px) scale(0.95); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+.techworks-modal img { width: 64px; height: 64px; margin: 0 auto 16px; display: block; animation: steamSpin 4s linear infinite; }
+@keyframes steamSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.techworks-modal h3 { font-size: 20px; font-weight: 900; color: #fff; text-transform: uppercase; margin: 0 0 12px; }
+.techworks-modal p { font-size: 14px; color: #8a93a8; line-height: 1.5; margin: 0 0 20px; }
+.techworks-modal button { background: linear-gradient(180deg, #686e7a); border: none; color: #0b0e14; padding: 10px 32px; border-radius: 8px; font-weight: 800; font-size: 13px; cursor: pointer; text-transform: uppercase; }
+
+input[type="checkbox"] { accent-color: #9b59b6; }
+
+.techworks-modal .easter-egg-img {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: 12px;
+  margin: 0 auto 20px;
+  display: block;
+  animation: none;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+  border: 1px solid rgba(155,89,182,0.2);
+}
+</style>
+</head>
+<body class="flex min-h-screen flex-col bg-[#0a0e14] text-[#8a93a8] antialiased">
+
+<header class="sticky top-0 z-40 border-b border-[rgba(60,70,92,0.3)] bg-[rgba(10,12,16,0.92)] backdrop-blur-md">
+  <div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4">
+    <a class="flex items-center gap-2.5 hover:opacity-80 transition-opacity shrink-0" href="index.html#" data-nav="main" onclick="switchView('main');return false;">
+      <div class="icon-wrapper flex h-8 w-8 items-center justify-center rounded-lg bg-purple/10 border border-purple/20">
+        <img src="https://sun9-70.vkuserphoto.ru/s/v1/ig2/zkEosH6XD7x-aVjXAghrt3TDGE5LRLfKzywIxkpUgCa5XZwvvMIQC6Y9XYB749RDWsdfmtGEgFmhjQb8MPUTCAq0.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640&from=bu&u=hRCUXNWHecY3k1hydlIrWErV8gV7FgzlUG5pJY9Twbw&cs=640x0" alt="BurmaldaClient" class="icon-img h-6 w-6">
+      </div>
+      <div class="hidden sm:flex items-center gap-2"><span class="text-sm font-bold uppercase tracking-widest text-white">Burmalda<span class="text-purple">Client</span></span></div>
+    </a>
+    <nav class="hidden md:flex items-center gap-1">
+      <a class="btn-csgo text-sm" href="index.html">На главную</a>
+	  <a class="btn-csgo text-sm" href="generator.html">Генератор паролей</a>
+      <button class="steam-btn" onclick="openSteamLogin()">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Steam_icon_logo.svg/960px-Steam_icon_logo.svg.png" alt="Steam">
+        <span>Вход через Steam</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div id="view-main" class="flex-1">
+  <main class="flex-1">
+    <section class="relative overflow-hidden hero-bg">
+      <div class="hero-overlay absolute inset-0"></div>
+      <div class="pointer-events-none absolute inset-0">
+        <div class="absolute top-0 left-1/3 h-[5000px] w-[5000px] -translate-y-1/2 rounded-full bg-purple/5 blur-[1200px]"></div>
+        <div class="absolute bottom-0 right-1/3 h-[4000px] w-[4000px] translate-y-1/2 rounded-full bg-purple/5 blur-[1000px]"></div>
+      </div>
+      
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-10 py-20 sm:py-28 lg:py-36">
+        <div class="flex flex-col items-center text-center mb-10">
+          <div class="mb-6 flex h-24 w-24 items-center justify-center rounded-2xl bg-purple/10 border border-purple/20 shadow-lg glow-purple overflow-hidden">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Steam_icon_logo.svg/960px-Steam_icon_logo.svg.png" alt="BurmaldaClient" class="h-16 w-16 object-contain">
+          </div>
+          <h1 class="mb-4 text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight">Регистрация и <span class="gradient-text">Вход</span></h1>
+          <p class="max-w-2xl text-sm sm:text-base text-[#8a93a8]/70 leading-relaxed">Регистрация позволит опробовать все функции проекта</p>
+        </div>
+
+        <!-- Форма регистрации -->
+        <div class="mx-auto max-w-md animate-on-scroll delay-100">
+          <div class="group rounded-xl border border-white/5 bg-[#0f141b] p-6 sm:p-8 card-hover">
+            <h3 class="text-lg font-bold text-white group-hover:text-purple transition-colors text-center mb-1">Добро пожаловать!</h3>
+            <p class="text-sm text-[#8a93a8]/70 leading-relaxed text-center mb-6">Помните, что администрация проекта не несет ответственность за ваши аккаунты, в том числе и в пределах нашего сайта.</p>
+            
+            <div class="space-y-4 text-left">
+              <!-- Имя аккаунта -->
+              <div>
+                <label for="reg-username" class="block text-sm font-medium text-[#8a93a8] mb-1.5">Имя аккаунта</label>
+                <input type="text" id="reg-username" name="username" placeholder="Введите ваше имя" class="w-full bg-[#0a0d12] border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-[#8a93a8]/50 focus:outline-none focus:border-purple/50 focus:ring-1 focus:ring-purple/50 transition-all">
+              </div>
+
+              <!-- Электронная почта -->
+              <div>
+                <label for="reg-email" class="block text-sm font-medium text-[#8a93a8] mb-1.5">Электронная почта</label>
+                <input type="email" id="reg-email" name="email" placeholder="Введите ваш e-mail" class="w-full bg-[#0a0d12] border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-[#8a93a8]/50 focus:outline-none focus:border-purple/50 focus:ring-1 focus:ring-purple/50 transition-all">
+                <p class="text-xs text-[#8a93a8]/60 mt-1.5 flex items-start gap-1.5">
+                  <svg class="w-4 h-4 text-purple flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                  Используйте действительный адрес почты. Он не должен содержать кириллицу и понадобится для восстановления доступа.
+                </p>
+              </div>
+
+              <!-- Пароль -->
+              <div>
+                <label for="reg-password" class="block text-sm font-medium text-[#8a93a8] mb-1.5">Пароль</label>
+                <input type="password" id="reg-password" name="password" placeholder="Введите ваш пароль" class="w-full bg-[#0a0d12] border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-[#8a93a8]/50 focus:outline-none focus:border-purple/50 focus:ring-1 focus:ring-purple/50 transition-all">
+                <p class="text-xs text-[#8a93a8]/60 mt-1.5 flex items-start gap-1.5">
+                  <svg class="w-4 h-4 text-purple flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                  Минимум 8 символов, включая заглавные и строчные буквы, а также цифры.
+                </p>
+              </div>
+
+              <!-- Повторить пароль -->
+              <div>
+                <label for="reg-password-confirm" class="block text-sm font-medium text-[#8a93a8] mb-1.5">Повторить пароль</label>
+                <input type="password" id="reg-password-confirm" name="password_confirm" placeholder="Повторите ваш пароль" class="w-full bg-[#0a0d12] border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-[#8a93a8]/50 focus:outline-none focus:border-purple/50 focus:ring-1 focus:ring-purple/50 transition-all">
+              </div>
+
+              <!-- Галочка согласия -->
+              <div class="pt-2">
+                <label class="flex items-start gap-3 cursor-pointer group/check">
+                  <input type="checkbox" id="reg-agree" name="agree" value="yes" class="mt-1 w-4 h-4 rounded border-white/20 bg-[#0a0d12] focus:ring-purple/50 focus:ring-offset-0 cursor-pointer">
+                  <span class="text-sm text-[#8a93a8]/80 leading-snug group-hover/check:text-white transition-colors">
+                    Я соглашаюсь с тем, что использую уникальный пароль, отличный от паролей на других сервисах, и несу полную ответственность за сохранность своего аккаунта.
+                  </span>
+                </label>
+                <p class="text-xs text-red-400/80 mt-2 flex items-start gap-1.5">
+                  <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                  Внимание: Администрация проекта не несет ответственности за взлом аккаунтов, если вы использовали один и тот же пароль на других сайтах, которые были скомпрометированы.
+                </p>
+              </div>
+
+              <!-- Кнопка (добавлен id="reg-btn" и базовые классы transition) -->
+              <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+                <button type="button" id="reg-btn" class="px-8 py-3.5 text-sm font-bold uppercase tracking-wide flex items-center gap-2 rounded-xl w-full justify-center transition-all duration-200" onclick="validateAndRegister()">
+                  Регистрация
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Модальное окно с пасхалкой -->
+    <div class="techworks-overlay" id="techworksOverlay" onclick="closeSteamLogin(event)">
+      <div class="techworks-modal" onclick="event.stopPropagation()">
+        <!-- Путь к картинке: папка images, затем имя файла -->
+        <img src="images/easter-egg.jpg" alt="Секретное изображение" class="easter-egg-img">
+        <button onclick="closeSteamLogin()">Спасибо, я знаю</button>
+      </div>
+    </div>
+
+    <div id="toastContainer" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;"></div>
+  </main>
+</div>
+
+<footer class="mt-auto border-t border-[rgba(60,70,92,0.3)] bg-[rgba(10,12,16,0.95)] backdrop-blur-sm">
+  <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-center gap-3 text-xs text-[#8a93a8]">
+      <span class="font-bold uppercase tracking-wider text-white">Burmalda<span class="text-purple">Client</span></span>
+      <span class="text-white/20">|</span>
+      <span class="text-[#8a93a8]/60">CS:GO Legacy</span>
+    </div>
+    <nav class="flex items-center gap-4 text-[11px] text-[#8a93a8]/60">
+      <a class="hover:text-purple transition-colors" href="index.html#" onclick="switchView('main');return false;">На главную</a>
+      <a class="hover:text-purple transition-colors" href="index.html#news" onclick="switchView('main');setTimeout(()=>document.getElementById('news').scrollIntoView({behavior:'smooth'}),50);return false;">Новости</a>
+      <a class="hover:text-purple transition-colors" href="index.html#servers" onclick="switchView('main');setTimeout(()=>document.getElementById('servers').scrollIntoView({behavior:'smooth'}),50);return false;">Сервера</a>
+    </nav>
+    <div class="text-xs text-[#8a93a8]/40">© 2026 BurmaldaClient</div>
+  </div>
+</footer>
+
+<script>
+/* ===== STEAM & UI ===== */
+function openSteamLogin(){ document.getElementById('techworksOverlay').classList.add('open'); }
+function closeSteamLogin(e){ if(e && e.target && e.target.id!=='techworksOverlay') return; document.getElementById('techworksOverlay').classList.remove('open'); }
+document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ const ov=document.getElementById('techworksOverlay'); if(ov && ov.classList.contains('open')) ov.classList.remove('open'); } });
+
+function showToast(msg){ 
+  const c=document.getElementById('toastContainer'); 
+  const el=document.createElement('div'); 
+  el.style.cssText='background:#0f141bfa;border:1px solid rgba(155,89,182,.5);padding:12px 24px;font-size:13px;color:#e0dbd0;box-shadow:0 8px 32px rgba(0,0,0,.6);font-family:Rajdhani,sans-serif;font-weight:600;pointer-events:auto;border-radius:8px;'; 
+  el.textContent=msg; 
+  c.appendChild(el); 
+  setTimeout(()=>el.remove(),3000); 
+}
+
+function switchView(name){
+  const main=document.getElementById('view-main'); 
+  if(name==='main'){ 
+    main.style.display='block'; 
+    document.body.classList.remove('upgrader-mode'); 
+    window.scrollTo({top:0}); 
+  }
+  document.querySelectorAll('.nav-item').forEach(a=>{ 
+    const n=a.getAttribute('data-nav'); 
+    a.classList.toggle('!bg-purple/10',n===name); 
+    a.classList.toggle('!border-purple/30',n===name); 
+    a.classList.toggle('!text-white',n===name); 
+  });
+}
+
+/* ===== УПРАВЛЕНИЕ СОСТОЯНИЕМ КНОПКИ ===== */
+const agreeCheckbox = document.getElementById('reg-agree');
+const regButton = document.getElementById('reg-btn');
+
+function updateButtonState() {
+  if (agreeCheckbox.checked) {
+    regButton.disabled = false;
+    regButton.classList.remove('bg-[#15171e]', 'text-[#5a6275]', 'border', 'border-white/5', 'cursor-not-allowed', 'shadow-none');
+    regButton.classList.add('btn-csgo-primary', 'cursor-pointer');
+  } else {
+    regButton.disabled = true;
+    regButton.classList.remove('btn-csgo-primary', 'cursor-pointer');
+    regButton.classList.add('bg-[#15171e]', 'text-[#5a6275]', 'border', 'border-white/5', 'cursor-not-allowed', 'shadow-none');
+  }
+}
+
+agreeCheckbox.addEventListener('change', updateButtonState);
+document.addEventListener('DOMContentLoaded', updateButtonState);
+
+/* ===== ВАЛИДАЦИЯ И ВХОД/РЕГИСТРАЦИЯ ===== */
+function validateAndRegister() {
+  if (!agreeCheckbox.checked) {
+    showToast('Необходимо согласиться с условиями использования');
+    return;
+  }
+
+  const username = document.getElementById('reg-username').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const password = document.getElementById('reg-password').value;
+  const passwordConfirm = document.getElementById('reg-password-confirm').value;
+
+  // Сброс стилей ошибок
+  const inputIds = ['reg-username', 'reg-email', 'reg-password', 'reg-password-confirm'];
+  inputIds.forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('border-red-500', 'focus:border-red-500', 'focus:ring-red-500');
+    el.classList.add('border-white/10', 'focus:border-purple/50', 'focus:ring-purple/50');
+  });
+
+  let errorInputId = null;
+  let errorMsg = '';
+
+  // Базовая валидация полей
+  if (!username) { errorMsg = 'Введите имя аккаунта'; errorInputId = 'reg-username'; }
+  else if (!email) { errorMsg = 'Введите адрес электронной почты'; errorInputId = 'reg-email'; }
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errorMsg = 'Введите корректный Email'; errorInputId = 'reg-email'; }
+  else if (/[а-яА-ЯёЁ]/.test(email)) { errorMsg = 'Email не должен содержать кириллицу'; errorInputId = 'reg-email'; }
+  else if (!password) { errorMsg = 'Введите пароль'; errorInputId = 'reg-password'; }
+  else if (password.length < 8) { errorMsg = 'Пароль минимум 8 символов'; errorInputId = 'reg-password'; }
+  else if (!/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password)) { errorMsg = 'Пароль сложен (нужны цифры, A-Z, a-z)'; errorInputId = 'reg-password'; }
+  else if (password !== passwordConfirm) { errorMsg = 'Пароли не совпадают'; errorInputId = 'reg-password-confirm'; }
+
+  if (errorInputId) {
+    showToast(errorMsg);
+    const el = document.getElementById(errorInputId);
+    el.classList.remove('border-white/10', 'focus:border-purple/50', 'focus:ring-purple/50');
+    el.classList.add('border-red-500', 'focus:border-red-500', 'focus:ring-red-500');
+    el.focus();
+    return;
+  }
+
+  // ПРОВЕРКА СУЩЕСТВОВАНИЯ ПОЛЬЗОВАТЕЛЯ
+  let users = {};
+  try { users = JSON.parse(localStorage.getItem('burmalda_users') || '{}'); } catch(e){ users = {}; }
+
+  if (users[username]) {
+    // Пользователь уже есть -> Проверяем пароль (ВХОД)
+    if (users[username].password === password) {
+      // Пароль верный
+      localStorage.setItem('burmalda_current', username);
+      localStorage.setItem('burmalda_nickname', username);
+      showToast('Успешный вход! Открываем профиль...');
+      setTimeout(() => { window.location.href = 'profile.html'; }, 1000);
+    } else {
+      // Пароль неверный
+      showToast('Ошибка: Этот ник уже занят, и пароль не подходит.');
+      const el = document.getElementById('reg-password');
+      el.classList.add('border-red-500');
+      el.focus();
+    }
+  } else {
+    // Пользователя нет -> РЕГИСТРАЦИЯ
+    users[username] = { 
+        email: email, 
+        password: password, 
+        registered: new Date().toISOString() 
+    };
+
+    try {
+      localStorage.setItem('burmalda_users', JSON.stringify(users));
+      localStorage.setItem('burmalda_current', username);
+      localStorage.setItem('burmalda_nickname', username);
+    } catch(e){}
+
+    showToast('Регистрация успешна! Создаем профиль...');
+    setTimeout(() => { window.location.href = 'profile.html'; }, 1200);
+  }
+}
+
+/* ===== OBSERVER ===== */
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{root:null,rootMargin:'0px 0px -10% 0px',threshold:0.15});
+document.querySelectorAll('.animate-on-scroll').forEach(el=>{
+  if(!el.classList.contains('visible')) observer.observe(el);
+});
+</script>
+</body>
+</html>

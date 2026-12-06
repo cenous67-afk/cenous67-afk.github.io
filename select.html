@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BurmaldaClient | Сообщества</title>
+<link rel="icon" href="https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/730/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body { font-family: 'Inter', system-ui, sans-serif; background: #0a0e14; }
+.btn-csgo { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.03); color: #8a93a8; transition: all 0.2s; text-decoration: none; cursor: pointer; position: relative; overflow: hidden; }
+.btn-csgo:hover { background: rgba(255,255,255,0.08); color: #fff; transform: translateY(-1px); }
+.btn-csgo-primary { background: linear-gradient(135deg, #9b59b6, #8e44ad); color: #fff; border: none; box-shadow: 0 4px 20px rgba(155,89,182,0.3); }
+.btn-csgo-primary:hover { background: linear-gradient(135deg, #af7ac5, #9b59b6); box-shadow: 0 6px 30px rgba(155,89,182,0.4); }
+.text-purple { color: #9b59b6; }
+.bg-purple { background: #9b59b6; }
+.bg-purple/10 { background: rgba(155,89,182,0.1); }
+.border-purple/20 { border-color: rgba(155,89,182,0.2); }
+.bg-[#0d1018] { background: #0d1018; }
+.bg-[#0f141b] { background: #0f141b; }
+.bg-[rgba(10,12,16,0.95)] { background: rgba(10,12,16,0.95); }
+.border-[rgba(60,70,92,0.3)] { border-color: rgba(60,70,92,0.3); }
+.text-[#8a93a8] { color: #8a93a8; }
+.hero-bg { background-image: url('https://i.ytimg.com/vi/bjAyOSKgsVg/maxresdefault.jpg'); background-size: cover; background-position: center; background-blend-mode: overlay; }
+.hero-overlay { background: linear-gradient(180deg, rgba(10,14,20,0.4) 0%, rgba(10,14,20,0.95) 70%, rgba(10,14,20,1) 100%); }
+.gradient-text { background: linear-gradient(135deg, #9b59b6, #c39bd3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.animate-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+html { scroll-behavior: smooth; }
+.icon-img { width: 100%; height: 100%; object-fit: contain; }
+.icon-wrapper { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+
+/* Стили для карточек сообществ */
+.community-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.05);
+    background: rgba(15, 20, 27, 0.6);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+.community-card:hover {
+    border-color: rgba(155,89,182,0.4);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+.community-banner {
+    height: 80px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+.community-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent, rgba(15,20,27,1));
+}
+.tag-pill {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.05);
+    color: #8a93a8;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: #8a93a8;
+}
+.no-results-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+.highlight {
+    background: rgba(155,89,182,0.3);
+    padding: 0 2px;
+    border-radius: 2px;
+}
+
+/* Анимации для кнопок */
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+@keyframes buttonPress {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes successPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(155, 89, 182, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(155, 89, 182, 0);
+    }
+}
+
+@keyframes checkmark {
+    0% {
+        transform: scale(0) rotate(-45deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2) rotate(-45deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    0% {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.ripple-effect {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+    pointer-events: none;
+}
+
+.button-press {
+    animation: buttonPress 0.3s ease;
+}
+
+.success-animation {
+    animation: successPulse 0.6s ease;
+}
+
+.checkmark-icon {
+    animation: checkmark 0.4s ease forwards;
+}
+
+.toast-slide-up {
+    animation: slideUp 0.3s ease forwards;
+}
+
+/* Стили для состояния загрузки */
+.btn-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.btn-loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    border: 2px solid transparent;
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Стили для успешного состояния */
+.btn-success {
+    background: linear-gradient(135deg, #27ae60, #2ecc71) !important;
+    border-color: transparent !important;
+    color: white !important;
+}
+
+/* Конфетти эффект */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body class="flex min-h-screen flex-col bg-[#0a0e14] text-[#8a93a8] antialiased">
+
+<header class="sticky top-0 z-40 border-b border-[rgba(60,70,92,0.3)] bg-[rgba(10,12,16,0.92)] backdrop-blur-md">
+  <div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4">
+    <a class="flex items-center gap-2.5 hover:opacity-80 transition-opacity shrink-0" href="index.html">
+      <div class="icon-wrapper flex h-8 w-8 items-center justify-center rounded-lg bg-purple/10 border border-purple/20">
+        <img src="https://sun9-70.vkuserphoto.ru/s/v1/ig2/zkEosH6XD7x-aVjXAghrt3TDGE5LRLfKzywIxkpUgCa5XZwvvMIQC6Y9XYB749RDWsdfmtGEgFmhjQb8MPUTCAq0.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640&from=bu&u=hRCUXNWHecY3k1hydlIrWErV8gV7FgzlUG5pJY9Twbw&cs=640x0" alt="BurmaldaClient" class="icon-img h-6 w-6">
+      </div>
+      <div class="hidden sm:flex items-center gap-2"><span class="text-sm font-bold uppercase tracking-widest text-white">Burmalda<span class="text-purple">Client</span></span></div>
+    </a>
+    <nav class="hidden md:flex items-center gap-1">
+      <a class="btn-csgo text-sm" href="index.html">На главную</a>
+	  <a class="btn-csgo text-sm" href="profile.html">В профиль</a>
+    </nav>
+  </div>
+</header>
+
+<div id="view-main" class="flex-1">
+  <main class="flex-1">
+    <section class="relative overflow-hidden hero-bg min-h-[calc(100vh-56px)] flex flex-col justify-center py-12">
+      <div class="hero-overlay absolute inset-0"></div>
+      
+      <!-- Декор -->
+      <div class="pointer-events-none absolute inset-0">
+        <div class="absolute top-0 left-1/3 h-[5000px] w-[5000px] -translate-y-1/2 rounded-full bg-purple/5 blur-[1200px]"></div>
+      </div>
+      
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-10 w-full">
+        
+        <!-- Заголовок и поиск -->
+        <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-4 animate-on-scroll">
+            <div>
+                <h1 class="mb-2 text-3xl sm:text-4xl font-black text-white tracking-tight">Каталог <span class="gradient-text">Сообществ</span></h1>
+                <p class="text-sm text-[#8a93a8]/70">Найди свою команду или фан-клуб</p>
+            </div>
+            
+            <div class="relative w-full md:w-64">
+                <input type="text" id="searchInput" placeholder="Поиск групп..." class="w-full bg-[#0f141b] border border-white/10 rounded-lg pl-10 pr-4 py-2 text-sm text-white focus:outline-none focus:border-purple/50 transition-all">
+                <svg class="w-4 h-4 absolute left-3 top-2.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            </div>
+        </div>
+
+        <!-- Сетка сообществ -->
+        <div id="communitiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Карточка 1 -->
+            <div class="community-card rounded-xl p-0 animate-on-scroll delay-100 group" data-name="mirage lovers" data-tags="community default">
+                <div class="community-banner" style="background-image: url('https://liquipedia.net/commons/images/thumb/f/f3/Csgo_mirage.jpg/600px-Csgo_mirage.jpg');"></div>
+                <div class="p-5 relative">
+                    <div class="absolute -top-8 right-4 w-16 h-16 rounded-xl border-4 border-[#0f141b] bg-gray-800 overflow-hidden shadow-lg">
+                        <img src="https://avatars.mds.yandex.net/i?id=72601f2f6fe4f4deb2f6a5cf225ea8a7_l-5234477-images-thumbs&n=13" alt="cs" class="w-full h-full object-cover">
+                    </div>
+                    
+                    <h3 class="text-lg font-bold text-white mb-1 group-hover:text-purple transition-colors community-name">Mirage Lovers</h3>
+                    <p class="text-xs text-gray-500 mb-3">Фанаты карты Mirage • 0 участников</p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="tag-pill">Community</span>
+                        <span class="tag-pill">Default</span>
+                    </div>
+                    
+                    <button class="w-full btn-csgo bg-white/5 hover:bg-purple hover:text-white hover:border-transparent text-xs justify-center py-2 join-btn" data-community="Mirage Lovers">
+                        <span class="btn-text">Вступить</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Карточка 2 -->
+            <div class="community-card rounded-xl p-0 animate-on-scroll delay-200 group" data-name="svintus.pro" data-tags="official team">
+                <div class="community-banner" style="background-image: url('https://ss.sport-express.ru/userfiles/materials/211/2116231/1180x665.jpg'); background-color: #2d1b4e;"></div>
+                <div class="p-5 relative">
+                    <div class="absolute -top-8 right-4 w-16 h-16 rounded-xl border-4 border-[#0f141b] bg-gray-800 overflow-hidden shadow-lg flex items-center justify-center text-2xl font-bold text-purple">
+                        <img src="https://avatars.mds.yandex.net/i?id=84c0c3fc361d3ec2090b03c40b4e2f17_l-5310530-images-thumbs&n=13" alt="BurmaldaClient" class="w-full h-full object-cover p-2 bg-white">
+                    </div>
+                    
+                    <h3 class="text-lg font-bold text-white mb-1 group-hover:text-purple transition-colors community-name">SVINTUS.PRO</h3>
+                    <p class="text-xs text-gray-500 mb-3">Официальная команда проекта • 1 участник(ов)</p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="tag-pill" style="border-color: rgba(155,89,182,0.3); color: #9b59b6;">Official</span>
+                        <span class="tag-pill">Team</span>
+                    </div>
+                    
+                    <button class="w-full btn-csgo bg-white/5 hover:bg-purple hover:text-white hover:border-transparent text-xs justify-center py-2 join-btn" data-community="SVINTUS.PRO">
+                        <span class="btn-text">Подать заявку (мин. 3000 ELO)</span>
+                    </button>
+                </div>
+            </div>
+
+             <!-- Карточка 3 -->
+             <div class="community-card rounded-xl p-0 animate-on-scroll delay-300 group" data-name="burmalda majors" data-tags="official tournaments">
+                <div class="community-banner" style="background-image: url('https://avatars.mds.yandex.net/i?id=de5dba2c4fddeb34d57b4b61f24a7ee7_l-2480692-images-thumbs&n=13');"></div>
+                <div class="p-5 relative">
+                    <div class="absolute -top-8 right-4 w-16 h-16 rounded-xl border-4 border-[#0f141b] bg-gray-800 overflow-hidden shadow-lg">
+                         <img src="https://sun9-70.vkuserphoto.ru/s/v1/ig2/zkEosH6XD7x-aVjXAghrt3TDGE5LRLfKzywIxkpUgCa5XZwvvMIQC6Y9XYB749RDWsdfmtGEgFmhjQb8MPUTCAq0.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640&from=bu&u=hRCUXNWHecY3k1hydlIrWErV8gV7FgzlUG5pJY9Twbw&cs=640x0" class="w-full h-full object-cover p-2 bg-white">
+                    </div>
+                    
+                    <h3 class="text-lg font-bold text-white mb-1 group-hover:text-purple transition-colors community-name">Burmalda Majors</h3>
+                    <p class="text-xs text-gray-500 mb-3">Турниры • 0 участников</p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="tag-pill" style="border-color: rgba(155,89,182,0.3); color: #9b59b6;">Official</span>
+                        <span class="tag-pill">Tournaments</span>
+                    </div>
+                    
+                    <button class="w-full btn-csgo bg-white/5 hover:bg-purple hover:text-white hover:border-transparent text-xs justify-center py-2 join-btn" data-community="Burmalda Majors">
+                        <span class="btn-text">Перейти</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+        
+        <!-- Сообщение "Ничего не найдено" -->
+        <div id="noResults" class="no-results hidden">
+            <div class="no-results-icon">🔍</div>
+            <h3 class="text-lg font-semibold text-white mb-2">Ничего не найдено</h3>
+            <p class="text-sm">Попробуйте изменить поисковый запрос</p>
+        </div>
+        
+      </div>
+    </section>
+
+    <div id="toastContainer" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;"></div>
+  </main>
+</div>
+
+<footer class="mt-auto border-t border-[rgba(60,70,92,0.3)] bg-[rgba(10,12,16,0.95)] backdrop-blur-sm">
+  <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-center gap-3 text-xs text-[#8a93a8]">
+      <span class="font-bold uppercase tracking-wider text-white">Burmalda<span class="text-purple">Client</span></span>
+      <span class="text-white/20">|</span>
+      <span class="text-[#8a93a8]/60">CS:GO Legacy</span>
+    </div>
+    <div class="text-xs text-[#8a93a8]/40">© 2026 BurmaldaClient</div>
+  </div>
+</footer>
+
+<script>
+// Простая анимация появления
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.animate-on-scroll').forEach(el=> observer.observe(el));
+
+// Функция поиска
+function setupSearch() {
+    const searchInput = document.getElementById('searchInput');
+    const communitiesGrid = document.getElementById('communitiesGrid');
+    const noResults = document.getElementById('noResults');
+    const cards = document.querySelectorAll('.community-card');
+    
+    // Нормализация текста (удаление диакритики и приведение к нижнему регистру)
+    function normalizeText(text) {
+        return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+    
+    // Подсветка найденного текста
+    function highlightText(element, query) {
+        if (!query) return;
+        
+        const originalText = element.textContent;
+        const normalizedOriginal = normalizeText(originalText);
+        const normalizedQuery = normalizeText(query);
+        
+        if (normalizedOriginal.includes(normalizedQuery)) {
+            const regex = new RegExp(`(${query})`, 'gi');
+            element.innerHTML = originalText.replace(regex, '<span class="highlight">$1</span>');
+        }
+    }
+    
+    // Восстановление оригинального текста
+    function restoreText(element) {
+        const highlightedSpans = element.querySelectorAll('.highlight');
+        if (highlightedSpans.length > 0) {
+            element.textContent = element.textContent;
+        }
+    }
+    
+    searchInput.addEventListener('input', function(e) {
+        const query = e.target.value.trim();
+        let visibleCount = 0;
+        
+        cards.forEach(card => {
+            const name = card.getAttribute('data-name') || '';
+            const tags = card.getAttribute('data-tags') || '';
+            const nameElement = card.querySelector('.community-name');
+            
+            const normalizedName = normalizeText(name);
+            const normalizedTags = normalizeText(tags);
+            const normalizedQuery = normalizeText(query);
+            
+            // Проверяем совпадение в имени или тегах
+            const matches = !query || normalizedName.includes(normalizedQuery) || 
+                           normalizedTags.includes(normalizedQuery);
+            
+            if (matches) {
+                card.style.display = '';
+                visibleCount++;
+                
+                // Подсвечиваем найденный текст только если есть запрос
+                if (query && nameElement) {
+                    highlightText(nameElement, query);
+                } else if (nameElement) {
+                    restoreText(nameElement);
+                }
+            } else {
+                card.style.display = 'none';
+                if (nameElement) {
+                    restoreText(nameElement);
+                }
+            }
+        });
+        
+        // Показываем/скрываем сообщение "Ничего не найдено"
+        if (visibleCount === 0 && query) {
+            noResults.classList.remove('hidden');
+            communitiesGrid.style.display = 'none';
+        } else {
+            noResults.classList.add('hidden');
+            communitiesGrid.style.display = '';
+        }
+    });
+    
+    // Очистка поиска при нажатии Escape
+    searchInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            searchInput.value = '';
+            searchInput.dispatchEvent(new Event('input'));
+            searchInput.blur();
+        }
+    });
+}
+
+// Эффект конфетти
+function createConfetti(x, y) {
+    const colors = ['#9b59b6', '#c39bd3', '#ffffff', '#8e44ad', '#af7ac5'];
+    const confettiCount = 30;
+    
+    for (let i = 0; i < confettiCount; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = x + 'px';
+        confetti.style.top = y + 'px';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animation = `confetti-fall ${1 + Math.random() * 2}s linear forwards`;
+        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+        
+        // Случайное смещение по горизонтали
+        const randomX = (Math.random() - 0.5) * 200;
+        confetti.style.setProperty('--random-x', randomX + 'px');
+        
+        document.body.appendChild(confetti);
+        
+        // Удаляем конфетти после анимации
+        setTimeout(() => {
+            confetti.remove();
+        }, 3000);
+    }
+}
+
+// Создание ripple эффекта
+function createRipple(event, button) {
+    const ripple = document.createElement('span');
+    const rect = button.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const x = event.clientX - rect.left - size / 2;
+    const y = event.clientY - rect.top - size / 2;
+    
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+    ripple.classList.add('ripple-effect');
+    
+    button.appendChild(ripple);
+    
+    setTimeout(() => {
+        ripple.remove();
+    }, 600);
+}
+
+// Показать toast уведомление
+function showToast(message, type = 'success') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    
+    const bgColor = type === 'success' ? 'bg-purple' : 'bg-red-500';
+    const icon = type === 'success' ? '✓' : '✕';
+    
+    toast.className = `${bgColor} text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-2 toast-slide-up`;
+    toast.innerHTML = `
+        <span class="text-lg">${icon}</span>
+        <span class="text-sm font-medium">${message}</span>
+    `;
+    
+    container.appendChild(toast);
+    
+    // Удаляем toast через 3 секунды
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => {
+            toast.remove();
+        }, 300);
+    }, 3000);
+}
+
+// Обработка нажатия на кнопки вступления
+function setupJoinButtons() {
+    const joinButtons = document.querySelectorAll('.join-btn');
+    
+    joinButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            // Создаем ripple эффект
+            createRipple(e, this);
+            
+            // Добавляем анимацию нажатия
+            this.classList.add('button-press');
+            setTimeout(() => {
+                this.classList.remove('button-press');
+            }, 300);
+            
+            // Получаем название сообщества
+            const communityName = this.getAttribute('data-community');
+            const btnText = this.querySelector('.btn-text');
+            const originalText = btnText.textContent;
+            
+            // Показываем состояние загрузки
+            this.classList.add('btn-loading');
+            btnText.style.opacity = '0';
+            
+            // Имитируем запрос к серверу
+            setTimeout(() => {
+                // Убираем состояние загрузки
+                this.classList.remove('btn-loading');
+                
+                // Показываем успешное состояние
+                this.classList.add('btn-success', 'success-animation');
+                btnText.innerHTML = '<span class="checkmark-icon">✓</span> Готово!';
+                btnText.style.opacity = '1';
+                
+                // Создаем конфетти
+                const rect = this.getBoundingClientRect();
+                createConfetti(rect.left + rect.width / 2, rect.top);
+                
+                // Показываем toast
+                showToast(`Вы успешно присоединились к ${communityName}!`);
+                
+                // Возвращаем кнопку в исходное состояние через 2 секунды
+                setTimeout(() => {
+                    this.classList.remove('btn-success', 'success-animation');
+                    btnText.textContent = originalText;
+                }, 2000);
+                
+            }, 1500);
+        });
+    });
+}
+
+// Инициализируем все после загрузки DOM
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+        setupSearch();
+        setupJoinButtons();
+    });
+} else {
+    setupSearch();
+    setupJoinButtons();
+}
+</script>
+</body>
+</html>

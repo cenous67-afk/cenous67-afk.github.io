@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запретная Зона расширяется! — BurmaldaClient</title>
+    <style>
+        /* Базовые настройки стиля в тон BurmaldaClient */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0b0a11; /* Глубокий тёмно-фиолетовый/чёрный фон сайта */
+            color: #eeeeee;
+            line-height: 1.6;
+        }
+
+        /* Навигационная панель (заглушка) */
+        .navbar {
+            background-color: #12101c;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1f1b30;
+        }
+        .logo {
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffffff;
+        }
+        .back-link {
+            color: #a370f7;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .back-link:hover {
+            color: #c19bfb;
+        }
+
+        /* Контейнер статьи */
+        .article-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Мета-информация (Категория и Дата) */
+        .article-meta {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 13px;
+        }
+        .badge {
+            background-color: #4a154b; /* Фиолетовый бейдж как на скриншоте */
+            color: #e287f3;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .date {
+            color: #6a667a;
+        }
+
+        /* Заголовок статьи */
+        .article-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 25px 0;
+        }
+
+        /* Главное изображение новости */
+        .article-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid #221c35;
+        }
+
+        /* Текстовый блок */
+        .article-content p {
+            font-size: 16px;
+            color: #b9b6c4;
+            margin-bottom: 20px;
+        }
+        .article-content h3 {
+            color: #ffffff;
+            font-size: 20px;
+            margin: 35px 0 15px 0;
+        }
+
+        /* Список изменений */
+        .changelog-list {
+            padding-left: 20px;
+            margin-bottom: 30px;
+        }
+        .changelog-list li {
+            color: #b9b6c4;
+            margin-bottom: 10px;
+        }
+        .changelog-list strong {
+            color: #a370f7; /* Выделение фиолетовым */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка страницы -->
+    <header class="navbar">
+        <div class="logo">BURMALDACLIENT</div>
+        <a href="index.html" class="back-link">← Вернуться к новостям</a>
+    </header>
+
+    <!-- Основной контент статьи -->
+    <main class="article-container">
+        
+        <div class="article-meta">
+            <span class="badge">Обновление</span>
+            <span class="date">20.09.2026</span>
+        </div>
+
+        <h1 class="article-title">Запретная Зона расширяется!</h1>
+
+        <!-- Изображение-превью из новости -->
+        <img src="https://avatars.mds.yandex.net/i?id=b958e54de88c278046e98b442e11d1a7_l-5022652-images-thumbs&n=13\" alt="Братан, это обновление старше чем ты думаешь, оно прошло уже" class="article-image">
+
+        <div class="article-content">
+            <p>Эксперимент развивается. Чтобы остаться в живых до конца, вам придется испытать свои навыки - с новыми картами и вещами, например респавнами, экзо-прыгами и толчковыми минами!</p>
+            
+            <p>В игру добавлены карты Jungle, Cobblestone, County и другие!</p>
+
+            <h3>Ключевые изменения:</h3>
+            <ul class="changelog-list">
+                <li><strong>Новые карты:</strong> Добавлены уникальные локации с проработанным геймплеем, которые уже ранее были в игре</li>
+				<li><strong>Новое меню:</strong> Добавлена реклама режима из 2019 в главное меню. Уже не актуально с 1.5</li>
+				<li><strong>Важно:</strong> Обновление уже не актуально и выглядит игра иначе.</li>
+            </ul>
+
+            <p>Спешите протестировать обновление уже сейчас! Сервера BurmaldaClient обновлены и готовы к матчам.</p>
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -64,7 +64,7 @@
     {
       "gid": "100000000000000002",
       "clan_steamid": "103582791432902485",
-      "event_name": "Операция «Хищные Воды»",
+      "event_name": "Операция «Рухнувшие небеса»",
       "event_type": 13,
       "appid": 730,
       "server_address": null,
@@ -75,16 +75,16 @@
       "creator_steamid": "0",
       "last_update_steamid": "0",
       "event_notes": "auto added",
-      "imageUrl": "https://images.steamusercontent.com/ugc/4122474773860967943/56E309B41788AA9E886F768D984286DBEA241198/?imw=637&imh=358&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
-      "jsondata": "{\"localized_title_image\": [\"https://images.steamusercontent.com/ugc/4122474773860967943/56E309B41788AA9E886F768D984286DBEA241198/?imw=637&imh=358&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], \"localized_capsule_image\": [\"https://images.steamusercontent.com/ugc/4122474773860967943/56E309B41788AA9E886F768D984286DBEA241198/?imw=637&imh=358&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], \"bSaleEnabled\": false, \"sale_show_creator\": false, \"sale_sections\": [], \"sale_browsemore_text\": \"\", \"sale_browsemore_url\": \"\", \"sale_browsemore_color\": \"\", \"sale_browsemore_bgcolor\": \"\", \"referenced_appids\": [], \"bBroadcastEnabled\": false, \"broadcastChatSetting\": \"hide\", \"default_broadcast_title\": \"#Broadcast_default_title_dev\", \"broadcast_whitelist\": [], \"bScheduleEnabled\": false, \"scheduleEntries\": [], \"automatically_push_updated_source\": true}",
+      "imageUrl": "https://steamuserimages-a.akamaihd.net/ugc/778495785944076027/CA32379A618AE696F492C83E31D5506228C09B48/?imw=512&amp;&amp;ima=fit&amp;impolicy=Letterbox&amp;imcolor=%23000000&amp;letterbox=false",
+      "jsondata": "{\"localized_title_image\": [\"https://steamuserimages-a.akamaihd.net/ugc/778495785944076027/CA32379A618AE696F492C83E31D5506228C09B48/?imw=512&amp;&amp;ima=fit&amp;impolicy=Letterbox&amp;imcolor=%23000000&amp;letterbox=false\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], \"localized_capsule_image\": [\"https://steamuserimages-a.akamaihd.net/ugc/778495785944076027/CA32379A618AE696F492C83E31D5506228C09B48/?imw=512&amp;&amp;ima=fit&amp;impolicy=Letterbox&amp;imcolor=%23000000&amp;letterbox=false\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], \"bSaleEnabled\": false, \"sale_show_creator\": false, \"sale_sections\": [], \"sale_browsemore_text\": \"\", \"sale_browsemore_url\": \"\", \"sale_browsemore_color\": \"\", \"sale_browsemore_bgcolor\": \"\", \"referenced_appids\": [], \"bBroadcastEnabled\": false, \"broadcastChatSetting\": \"hide\", \"default_broadcast_title\": \"#Broadcast_default_title_dev\", \"broadcast_whitelist\": [], \"bScheduleEnabled\": false, \"scheduleEntries\": [], \"automatically_push_updated_source\": true}",
       "announcement_body": {
         "gid": "100000000000000012",
         "clanid": "0",
         "posterid": "0",
-        "headline": "Операция «Хищные Воды»",
+        "headline": "Операция «Рухнувшие небеса»",
         "posttime": 1783610525,
         "updatetime": 1783610525,
-        "body": "Представляем операцию «Хищные воды», в которую входят новые карты, новые миссии и новые способы игры в ваших любимых режимах! Активируйте пропуск на операцию и выполняйте миссии, чтобы получать награды, в числе которых новые агенты, коллекции оружия, наклейки и нашивки.",
+        "body": "Представляем операцию «Рухнувшие небеса», в которую входят новые карты, новые миссии и новые способы игры в ваших любимых режимах! Активируйте пропуск на операцию и выполняйте миссии, чтобы получать награды, в числе которых новые агенты, коллекции оружия, наклейки и нашивки.",
         "commentcount": 0,
         "tags": [
           "auto"

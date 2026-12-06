@@ -1,0 +1,25 @@
+{
+  "players": [
+    {
+      "nickname": "Perfecto",
+      "avatar": "https://pinimg.com",
+      "country": "Россия",
+      "faceit_level": 10,
+      "elo": 2222,
+      "kd": 1.42,
+      "winrate": "58%",
+      "headshot": "55%",
+      "matches": 184,
+      "team_id": "sp"
+    }
+  ],
+  "teams": [
+    {
+      "id": "sp",
+      "name": "SVINTUS.PRO",
+      "logo": "images/sp.jpg",
+      "avg_elo": 2031,
+      "country": "Россия"
+    }
+  ]
+}
