@@ -14,8 +14,8 @@
           "match_id": "2001",
           "team1_name": "Svintus.pro",
           "team2_name": "Burmalda Team",
-          "team1_logo_url": "file://{resources}/videos/22/76561199475329270.png",
-          "team2_logo_url": "file://{resources}/videos/22/76561199475329270.png",
+          "team1_logo_url": "file://{resources}/videos/major.png",
+          "team2_logo_url": "file://{resources}/videos/major.png",
           "streams": [
             { "type": "youtube", "url": "https://www.youtube.com/watch?v=XXXXXXX" }
           ]
@@ -24,14 +24,14 @@
       "teams": [
         {
           "name": "Svintus.pro",
-          "logo_url_large": "file://{resources}/videos/22/76561199475329270.png",
+          "logo_url_large": "file://{resources}/videos/major.png",
           "lineup": [
             { "nickname": "player1", "profile_photo_url": "", "profile_url": "" }
           ]
         },
         {
           "name": "Burmalda Team",
-          "logo_url_large": "file://{resources}/videos/22/76561199475329270.png",
+          "logo_url_large": "file://{resources}/videos/major.png",
           "lineup": [
             { "nickname": "player2", "profile_photo_url": "", "profile_url": "" }
           ]
