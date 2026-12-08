@@ -2,7 +2,7 @@
   "enabled": true,
   "events": [
     {
-      "event_id": "myshowmatch_01",
+      "event_id": "18",
       "name": "BurmaldaMajor 2026 Grand Final",
       "logo_url": "file://{resources}/videos/major.png",
       "is_official": true,
@@ -14,8 +14,8 @@
           "match_id": "2001",
           "team1_name": "Svintus.pro",
           "team2_name": "Team B",
-          "team1_logo_url": "file://{images}/tournaments/teams/navi.svg",
-          "team2_logo_url": "file://{images}/tournaments/teams/g2.svg",
+          "team1_logo_url": "file://{resources}/videos/22/76561199475329270.png",
+          "team2_logo_url": "file://{resources}/videos/22/76561199475329270.png",
           "streams": [
             { "type": "youtube", "url": "https://www.youtube.com/watch?v=XXXXXXX" }
           ]
