@@ -3,16 +3,16 @@
   "events": [
     {
       "event_id": "myshowmatch_01",
-      "name": "Мой матч",
-      "logo_url": "file://{images}/tournaments/events/tournament_logo_18.svg",
+      "name": "BurmaldaMajor 2026 Grand Final",
+      "logo_url": "file://{resources}/videos/major.png",
       "is_official": true,
       "is_featured": false,
       "start_date_time": { "seconds": 1735689600 },
       "end_date_time":   { "seconds": 1735776000 },
       "live_matches": [
         {
-          "match_id": "mymatch_01",
-          "team1_name": "Team A",
+          "match_id": "2001",
+          "team1_name": "Svintus.pro",
           "team2_name": "Team B",
           "team1_logo_url": "file://{images}/tournaments/teams/navi.svg",
           "team2_logo_url": "file://{images}/tournaments/teams/g2.svg",
@@ -23,15 +23,15 @@
       ],
       "teams": [
         {
-          "name": "Team A",
-          "logo_url_large": "file://{images}/tournaments/teams/navi.svg",
+          "name": "Svintus.pro",
+          "logo_url_large": "file://{resources}/videos/22/76561199475329270.png",
           "lineup": [
             { "nickname": "player1", "profile_photo_url": "", "profile_url": "" }
           ]
         },
         {
-          "name": "Team B",
-          "logo_url_large": "file://{images}/tournaments/teams/g2.svg",
+          "name": "Burmalda Team",
+          "logo_url_large": "file://{resources}/videos/22/76561199475329270.png",
           "lineup": [
             { "nickname": "player2", "profile_photo_url": "", "profile_url": "" }
           ]
