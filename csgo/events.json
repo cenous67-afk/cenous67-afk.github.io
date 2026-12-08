@@ -1,0 +1,42 @@
+{
+  "enabled": true,
+  "events": [
+    {
+      "event_id": "myshowmatch_01",
+      "name": "Мой матч",
+      "logo_url": "file://{images}/tournaments/events/tournament_logo_18.svg",
+      "is_official": true,
+      "is_featured": false,
+      "start_date_time": { "seconds": 1735689600 },
+      "end_date_time":   { "seconds": 1735776000 },
+      "live_matches": [
+        {
+          "match_id": "mymatch_01",
+          "team1_name": "Team A",
+          "team2_name": "Team B",
+          "team1_logo_url": "file://{images}/tournaments/teams/navi.svg",
+          "team2_logo_url": "file://{images}/tournaments/teams/g2.svg",
+          "streams": [
+            { "type": "youtube", "url": "https://www.youtube.com/watch?v=XXXXXXX" }
+          ]
+        }
+      ],
+      "teams": [
+        {
+          "name": "Team A",
+          "logo_url_large": "file://{images}/tournaments/teams/navi.svg",
+          "lineup": [
+            { "nickname": "player1", "profile_photo_url": "", "profile_url": "" }
+          ]
+        },
+        {
+          "name": "Team B",
+          "logo_url_large": "file://{images}/tournaments/teams/g2.svg",
+          "lineup": [
+            { "nickname": "player2", "profile_photo_url": "", "profile_url": "" }
+          ]
+        }
+      ]
+    }
+  ]
+}
