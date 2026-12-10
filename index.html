@@ -11,7 +11,21 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
 body { font-family: 'Inter', system-ui, sans-serif; background: #0a0e14; }
-.btn-csgo { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.03); color: #8a93a8; transition: all 0.2s; text-decoration: none; cursor: pointer; }
+.btn-csgo { 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 6px; 
+    padding: 8px 18px; 
+    border-radius: 8px; 
+    font-weight: 600; 
+    font-size: 13px; 
+    border: 1px solid rgba(255,255,255,0.1); /* Сделали рамку чуть заметнее */
+    background: rgba(255,255,255,0.05); 
+    color: #ffffff; /* СДЕЛАЛИ ТЕКСТ БЕЛЫМ */
+    transition: all 0.2s; 
+    text-decoration: none; 
+    cursor: pointer; 
+}
 .btn-csgo:hover { background: rgba(255,255,255,0.08); color: #fff; transform: translateY(-1px); }
 .btn-csgo-primary { background: linear-gradient(135deg, #9b59b6, #8e44ad); color: #fff; border: none; box-shadow: 0 4px 20px rgba(155,89,182,0.3); }
 .btn-csgo-primary:hover { background: linear-gradient(135deg, #af7ac5, #9b59b6); box-shadow: 0 6px 30px rgba(155,89,182,0.4); }
@@ -544,6 +558,11 @@ html { scroll-behavior: smooth; }
   background: #0a0e14; /* тот же цвет, что у body */
 }
 
+body {
+    margin: 0;
+    padding: 0;
+}
+
 #view-upgrader { font-family: 'Rajdhani','Barlow Condensed',sans-serif; --csgo-panel-bg-strong: rgba(6,9,13,.97); --csgo-border: rgba(155,89,182,.42); --csgo-accent: #9b59b6; --csgo-accent-light: #c39bd3; --csgo-text-muted: rgba(190,183,168,.72); color: #d8d4cc; display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
 body.upgrader-mode { height: 100vh; overflow: hidden; }
 body.upgrader-mode #view-upgrader { min-height: 0; }
@@ -660,33 +679,42 @@ body.upgrader-mode .disclaimer-bar { display: none; }
 </head>
 <body class="flex min-h-screen flex-col bg-[#0a0e14] text-[#8a93a8] antialiased">
 
-<header class="sticky top-0 z-40 border-b border-[rgba(60,70,92,0.3)] bg-[rgba(10,12,16,0.92)] backdrop-blur-md">
+<header class="sticky top-0 z-50 w-full border-b border-white/10 bg-[#0a0e14]/70 backdrop-blur-md">
   <div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4">
+    
+    <!-- Логотип (слева) -->
     <a class="flex items-center gap-2.5 hover:opacity-80 transition-opacity shrink-0" href="index.html#" data-nav="main" onclick="switchView('main');return false;">
       <div class="icon-wrapper flex h-8 w-8 items-center justify-center rounded-lg bg-purple/10 border border-purple/20">
         <img src="https://sun9-70.vkuserphoto.ru/s/v1/ig2/zkEosH6XD7x-aVjXAghrt3TDGE5LRLfKzywIxkpUgCa5XZwvvMIQC6Y9XYB749RDWsdfmtGEgFmhjQb8MPUTCAq0.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640&from=bu&u=hRCUXNWHecY3k1hydlIrWErV8gV7FgzlUG5pJY9Twbw&cs=640x0" alt="BurmaldaClient" class="icon-img h-6 w-6">
       </div>
       <div class="hidden sm:flex items-center gap-2"><span class="text-sm font-bold uppercase tracking-widest text-white">Burmalda<span class="text-purple">Client</span></span></div>
     </a>
-    <nav class="hidden md:flex items-center gap-1">
-      <a class="btn-csgo text-sm nav-item" data-nav="main" href="index.html#" onclick="switchView('main');return false;">Главная</a>
+
+    <!-- Навигация (справа) -->
+    <!-- ml-auto прижимает всё вправо, gap-2 делает отступы между кнопками чуть больше -->
+    <nav class="hidden md:flex items-center gap-2 ml-auto">
+      
+      <!-- Убрали "Главная" -->
       <a class="btn-csgo text-sm nav-item" data-nav="main" href="index.html#news" onclick="switchView('main');setTimeout(()=>document.getElementById('news').scrollIntoView({behavior:'smooth'}),50);return false;">Новости</a>
+      
       <a class="btn-csgo text-sm nav-item" data-nav="upgrader" href="index.html#" onclick="switchView('upgrader');return false;" id="navUpgrader">Апгрейдер</a>
-	  <a class="btn-csgo text-sm" href="#download">Скачать</a>
+      
+      <a class="btn-csgo text-sm" href="#download">Скачать</a>
+      
       <a class="btn-csgo text-sm !border-purple/40 !text-purple hover:!bg-purple/10" href="https://dalink.to/s1veexz" target="_blank">Поддержать</a>
 
       <div class="coin-display" id="coinDisplay" title="Нажми для промокода" onclick="openPromo()" style="cursor: pointer;">
-    <div class="coin-display__icon">₿</div>
-    <div style="display:flex;flex-direction:column;line-height:1;">
-      <span class="coin-display__value" id="coinValue">0</span>
-      <span class="coin-display__label">BC</span>
-    </div>
-</div>
+        <div class="coin-display__icon">₿</div>
+        <div style="display:flex;flex-direction:column;line-height:1;">
+          <span class="coin-display__value" id="coinValue">0</span>
+          <span class="coin-display__label">BC</span>
+        </div>
+      </div>
 
-      <a href="register.html" class="steam-btn">
-  <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Steam_icon_logo.svg/960px-Steam_icon_logo.svg.png" alt="Steam">
-  <span>Вход через Steam</span>
-</a>
+      <a href="register.html" class="steam-btn ml-2">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Steam_icon_logo.svg/960px-Steam_icon_logo.svg.png" alt="Steam">
+        <span>Войти</span>
+      </a>
     </nav>
   </div>
 </header>
@@ -735,7 +763,7 @@ body.upgrader-mode .disclaimer-bar { display: none; }
     <!-- Фон -->
     <div class="absolute inset-0 z-0">
       <img src="images/bg_03.jpg" class="w-full h-full object-cover" alt="Фон">
-      <div class="absolute inset-0 bg-black/75"></div>
+      <div class="absolute inset-0 bg-black/40"></div>
 
       <!-- Плавный переход сверху: из hero (#0a0e14) -->
       <div class="absolute top-0 left-0 right-0 h-64"
@@ -805,7 +833,7 @@ body.upgrader-mode .disclaimer-bar { display: none; }
     <!-- Фон -->
     <div class="absolute inset-0 z-0">
       <img src="images/agents.jpg" class="w-full h-full object-cover" alt="Фон">
-      <div class="absolute inset-0 bg-black/75"></div>
+      <div class="absolute inset-0 bg-black/40"></div>
 
       <!-- Плавный переход сверху: из секции планшета (#0d1018) -->
       <div class="absolute top-0 left-0 right-0 h-64"
@@ -887,7 +915,7 @@ body.upgrader-mode .disclaimer-bar { display: none; }
         <img class="maps-slide" data-src="images/mira.jpg" alt="Mirage" loading="lazy">
         <img class="maps-slide" data-src="images/inf.jpg" alt="Inferno" loading="lazy">
 		<img class="maps-slide" data-src="images/anub.jpg" alt="Anubis" loading="lazy">
-		<img class="maps-slide" data-src="images/office.jpg" alt="Office" loading="lazy">
+		<img class="maps-slide" data-src="images/office.jpg" alt="Basalt" loading="lazy">
 		<img class="maps-slide" data-src="images/dust.jpg" alt="Dust II" loading="lazy">
 		<img class="maps-slide" data-src="images/cache.jpg" alt="Cache" loading="lazy">
 		<img class="maps-slide" data-src="images/nuke.jpg" alt="Nuke" loading="lazy">
@@ -919,7 +947,7 @@ body.upgrader-mode .disclaimer-bar { display: none; }
     <div class="absolute inset-0 z-0">
       <!-- ИЗМЕНЕНО: Фон теперь idk.jpg -->
       <img src="images/idk.jpg" class="w-full h-full object-cover" alt="Фон">
-      <div class="absolute inset-0 bg-black/75"></div>
+      <div class="absolute inset-0 bg-black/30"></div>
 
       <!-- Плавный переход сверху -->
       <div class="absolute top-0 left-0 right-0 h-64"
@@ -1943,7 +1971,7 @@ function activatePromo() {
 
   var current = 0, timer = null;
 
-  var names = ['Overpass', 'Blacksite', 'Vertigo', 'Lake', 'Mirage', 'Inferno', 'Anubis', 'Office', 'Dust II', 'Cache', 'Nuke', 'Train', 'Ancient'];
+  var names = ['Overpass', 'Blacksite', 'Vertigo', 'Lake', 'Mirage', 'Inferno', 'Anubis', 'Basalt', 'Dust II', 'Cache', 'Nuke', 'Train', 'Ancient'];
 
   slides.forEach(function (_, i) {
     var d = document.createElement('button');
