@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "title": "Burmalda Major 2026 — Live",
+  "url": "https://player.twitch.tv/?channel=YOUR_CHANNEL&parent=steamcommunity.com&autoplay=true",
+  "external": {
+    "twitch": "https://www.twitch.tv/YOUR_CHANNEL",
+    "youtube": "https://www.youtube.com/watch?v=YOUR_ID"
+  }
+}
