@@ -139,26 +139,26 @@
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/PGL_CS2_Major_Copenhagen_2024_stage_-_01.jpg/960px-PGL_CS2_Major_Copenhagen_2024_stage_-_01.jpg",
       "jsondata": "{\"localized_title_image\": [\"https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/PGL_CS2_Major_Copenhagen_2024_stage_-_01.jpg/960px-PGL_CS2_Major_Copenhagen_2024_stage_-_01.jpg\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], \"localized_capsule_image\": [\"https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/PGL_CS2_Major_Copenhagen_2024_stage_-_01.jpg/960px-PGL_CS2_Major_Copenhagen_2024_stage_-_01.jpg\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], \"bSaleEnabled\": false, \"sale_show_creator\": false, \"sale_sections\": [], \"sale_browsemore_text\": \"\", \"sale_browsemore_url\": \"\", \"sale_browsemore_color\": \"\", \"sale_browsemore_bgcolor\": \"\", \"referenced_appids\": [], \"bBroadcastEnabled\": false, \"broadcastChatSetting\": \"hide\", \"default_broadcast_title\": \"#Broadcast_default_title_dev\", \"broadcast_whitelist\": [], \"bScheduleEnabled\": false, \"scheduleEntries\": [], \"automatically_push_updated_source\": true}",
       "announcement_body": {
-        "gid": "100000000000000013",
-        "clanid": "0",
-        "posterid": "0",
-        "headline": "",
-        "posttime": 1783610580,
-        "updatetime": 1783610580,
-        "body": "В игру добавлены упоминания мейджор-турнира «BurmaldaMajor 2026», реализована система пик-емов, уведомлений о стримах и матчах. Приглашаем вас принять участие в нашем турнире",
-        "commentcount": 0,
-        "tags": [
-          "auto"
-        ],
-        "language": 0,
-        "hidden": 0,
-        "forum_topic_id": "100000000000000023",
-        "event_gid": "100000000000000003",
-        "voteupcount": 9999,
-        "votedowncount": 0,
-        "ban_check_result": 0,
-        "banned": 0
-      },
+  "gid": "100000000000000013",
+  "clanid": "0",
+  "posterid": "0",
+  "headline": "Дорога к мейджору",
+  "posttime": 1783610580,
+  "updatetime": 1783610580,
+  "body": "В игру добавлены упоминания мейджор-турнира «BurmaldaMajor 2026», реализована система пик-емов, уведомлений о стримах и матчах. Приглашаем вас принять участие в нашем турнире",
+  "commentcount": 0,
+  "tags": [
+    "auto"
+  ],
+  "language": 0,
+  "hidden": 0,
+  "forum_topic_id": "100000000000000023",
+  "event_gid": "100000000000000003",
+  "voteupcount": 9999,
+  "votedowncount": 0,
+  "ban_check_result": 0,
+  "banned": 0
+}
       "published": 1,
       "hidden": 0,
       "rtime32_visibility_start": 0,
