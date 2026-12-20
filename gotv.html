@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BurmaldaMajor2026 — GOtv</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #4a4a4a;
+    --surface: #3a3a3a;
+    --surface-2: #2d2d2d;
+    --surface-3: #252525;
+    --border: rgba(255,255,255,0.08);
+    --text: #ffffff;
+    --muted: #a8a8a8;
+    --accent: #00d4ff;
+    --live: #ff3860;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+  }
+
+  .logo img {
+    height: 34px;
+    width: auto;
+    display: block;
+  }
+
+  .nav-right { display: flex; gap: 12px; align-items: center; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: var(--text);
+    color: var(--surface-2);
+  }
+  .btn-primary:hover { background: #e0e0e0; }
+
+  /* Profile chip in header */
+  .profile-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 12px 4px 4px;
+    background: var(--surface);
+    border-radius: 100px;
+    cursor: pointer;
+    transition: background .2s;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .profile-chip:hover { background: var(--surface-3); }
+
+  .profile-chip-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+  }
+
+  .profile-chip-name {
+    font-size: 14px;
+    font-weight: 600;
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ---------- MAIN LAYOUT ---------- */
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+    padding: 24px 0;
+  }
+
+  /* ---------- PLAYER ---------- */
+  .player-wrap {
+    background: var(--surface-2);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  .player {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: #1a1a1a;
+  }
+
+  .player iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  .player-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+  }
+
+  .player-placeholder-text {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+    padding: 20px;
+  }
+
+  .player-overlay {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+  }
+
+  .live-badge {
+    background: var(--live);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .live-badge::before {
+    content: "";
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #fff;
+    animation: pulse 1.8s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .viewers-badge {
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .viewers-badge::before {
+    content: "●";
+    color: var(--live);
+    font-size: 10px;
+  }
+
+  /* ---------- STREAM INFO ---------- */
+  .stream-info {
+    padding: 20px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stream-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.3px;
+  }
+
+  .stream-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .channel-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .avatar::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    background: var(--live);
+    border: 2px solid var(--surface-2);
+    border-radius: 50%;
+  }
+
+  .channel-name {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .channel-stats {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .stream-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .like-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all .2s;
+  }
+
+  .like-btn:hover { background: var(--surface-3); }
+  .like-btn.active { color: var(--accent); }
+  .like-btn .icon { transition: transform .2s; }
+  .like-btn.active .icon { transform: scale(1.25); }
+
+  .dislike-btn {
+    background: var(--surface);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all .2s;
+  }
+  .dislike-btn:hover { background: var(--surface-3); }
+  .dislike-btn.active { color: var(--live); }
+  .dislike-btn.active .icon { transform: scale(1.25); }
+  .dislike-btn .icon { transition: transform .2s; display: inline-block; }
+
+  .like-group {
+    display: flex;
+    background: var(--surface);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .like-group .like-btn {
+    background: transparent;
+    border-radius: 0;
+    border-right: 1px solid var(--border);
+  }
+  .like-group .dislike-btn {
+    background: transparent;
+    border-radius: 0;
+  }
+
+  /* ---------- DESCRIPTION ---------- */
+  .description {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 20px;
+  }
+
+  .desc-stats {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+
+  .desc-stats span { display: flex; align-items: center; gap: 6px; }
+
+  .desc-text {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .desc-text strong { color: var(--text); }
+
+  .tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    background: var(--surface-2);
+    color: var(--muted);
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all .2s;
+    cursor: pointer;
+  }
+
+  .tag:hover {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+
+  /* ---------- CHAT ---------- */
+  .chat {
+    background: var(--surface-2);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 112px);
+    position: sticky;
+    top: 88px;
+    overflow: hidden;
+  }
+
+  .chat-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .chat-header .count {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .chat-messages::-webkit-scrollbar { width: 6px; }
+  .chat-messages::-webkit-scrollbar-track { background: transparent; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--surface); border-radius: 3px; }
+
+  .chat-msg {
+    font-size: 14px;
+    line-height: 1.4;
+    animation: msgIn .3s ease;
+  }
+
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .chat-user {
+    font-weight: 700;
+    margin-right: 6px;
+  }
+
+  .chat-text { color: var(--muted); }
+
+  .chat-time {
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: 8px;
+  }
+
+  .chat-input-wrap {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .chat-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s;
+    font-family: inherit;
+  }
+
+  .chat-input:focus { border-color: var(--accent); }
+  .chat-input::placeholder { color: var(--muted); }
+
+  .chat-input-hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .chat-status {
+    padding: 8px 20px;
+    background: var(--surface-3);
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .chat-status.connected {
+    color: var(--accent);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0;
+    margin-top: 40px;
+  }
+
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .foot .logo img {
+    height: 28px;
+    width: auto;
+    display: block;
+  }
+
+  .foot-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+
+  .foot-links a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: color .2s;
+  }
+
+  .foot-links a:hover { color: var(--text); }
+
+  .copy { color: var(--muted); font-size: 13px; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1024px) {
+    .main {
+      grid-template-columns: 1fr;
+    }
+
+    .chat {
+      height: 500px;
+      position: static;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 0 16px; }
+    .stream-info { padding: 16px; }
+    .description { padding: 16px; }
+    .stream-meta-row { flex-direction: column; align-items: flex-start; }
+    .stream-actions { width: 100%; justify-content: space-between; }
+    .player-placeholder-text { font-size: 20px; }
+    .profile-chip-name { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <img src="streamgotv.svg" alt="GOtv">
+    </a>
+  </div>
+</header>
+
+<!-- MAIN -->
+<div class="container">
+  <div class="main">
+
+    <!-- LEFT: PLAYER + INFO -->
+    <div>
+      <div class="player-wrap">
+        <div class="player">
+          <iframe 
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1" 
+            title="BurmaldaMajor2026"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+          </iframe>
+
+          <div class="player-placeholder" style="display:none" id="playerFallback">
+            <div class="player-placeholder-text">сделай ссылку на ютуб здесь</div>
+          </div>
+
+          <div class="player-overlay">
+            <div class="live-badge">В ЭФИРЕ</div>
+            <div class="viewers-badge" id="viewersCount">204 зрителя</div>
+          </div>
+        </div>
+
+        <div class="stream-info">
+          <h1 class="stream-title">BurmaldaMajor2026 — Grand Final • День 3</h1>
+
+          <div class="stream-meta-row">
+            <div class="channel-info">
+              <div class="avatar">
+                <img src="streamgotv.svg" alt="GOtv">
+              </div>
+              <div>
+                <div class="channel-name">burmalda.official</div>
+                <div class="channel-stats">Транслирует 3ч 42мин</div>
+              </div>
+            </div>
+
+            <div class="stream-actions">
+              <div class="like-group">
+                <button class="like-btn" id="likeBtn" title="Нравится">
+                  <span class="icon">👍</span>
+                </button>
+                <button class="dislike-btn" id="dislikeBtn" title="Не нравится">
+                  <span class="icon">👎</span>
+                </button>
+              </div>
+              <button class="btn btn-primary">⋯</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESCRIPTION -->
+      <div class="description">
+        <div class="desc-stats">
+          <span>📅 Прямой эфир • 20 дек 2026</span>
+          <span>🏆 Киберспорт</span>
+        </div>
+        <div class="desc-text">
+          <strong>BurmaldaMajor2026</strong> — главный турнир года. Гранд-финал, день третий.
+        </div>
+        <div class="tags">
+          <span class="tag">#BurmaldaMajor2026</span>
+          <span class="tag">#GrandFinal</span>
+          <span class="tag">#Киберспорт</span>
+          <span class="tag">#Турнир</span>
+          <span class="tag">#Live</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: CHAT -->
+    <aside class="chat">
+      <div class="chat-header">
+        <span>Чат стрима</span>
+        <span class="count" id="chatCount">0 в чате</span>
+      </div>
+
+      <div class="chat-status" id="chatStatus">Подключение к чату...</div>
+
+      <div class="chat-messages" id="chatMessages">
+        <!-- Сообщения загружаются из Firebase -->
+      </div>
+
+      <div class="chat-input-wrap">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Введите имя и сообщение..." disabled>
+        <div class="chat-input-hint">Формат: имя: сообщение</div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container foot">
+    <div class="logo">
+      <img src="streamgotv.svg" alt="GOtv">
+    </div>
+    <ul class="foot-links">
+      <li><a href="#">О нас</a></li>
+      <li><a href="#">Помощь</a></li>
+      <li><a href="#">Правила</a></li>
+      <li><a href="#">Контакты</a></li>
+    </ul>
+    <div class="copy">© 2026 GOtv. Все права защищены.</div>
+  </div>
+</footer>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+<script>
+  // ========== PROFILE SYNC ==========
+  // Проверяем localStorage на наличие профиля (от register.html или BurmaldaClient)
+  const navRight = document.getElementById('navRight');
+
+  function getProfile() {
+    // Ищем профиль в разных возможных ключах
+    const keys = ['user', 'profile', 'currentUser', 'burmalda_user', 'gotv_user'];
+    for (const key of keys) {
+      const raw = localStorage.getItem(key);
+      if (!raw) continue;
+      try {
+        const obj = JSON.parse(raw);
+        // Проверяем, что есть имя/ник
+        if (obj && (obj.name || obj.username || obj.nickname || obj.login)) {
+          return obj;
+        }
+      } catch (e) {
+        // Если не JSON — может быть просто строка с именем
+        if (raw && raw.length > 0 && raw.length < 50 && !raw.includes('@')) {
+          return { name: raw };
+        }
+      }
+    }
+    return null;
+  }
+
+  function renderProfile(profile) {
+    const name = profile.name || profile.username || profile.nickname || profile.login || 'User';
+    const avatar = profile.avatar || profile.photo || profile.image || 'streamgotv.svg';
+
+    navRight.innerHTML = `
+      <a href="profile.html" class="profile-chip" title="Мой профиль">
+        <img src="${avatar}" alt="${name}" class="profile-chip-avatar"
+             onerror="this.src='streamgotv.svg'">
+        <span class="profile-chip-name">${name}</span>
+      </a>
+    `;
+  }
+
+  function renderRegisterButton() {
+    navRight.innerHTML = `<a href="register.html" class="btn btn-primary">Регистрация</a>`;
+  }
+
+  // Запуск
+  const profile = getProfile();
+  if (profile) {
+    renderProfile(profile);
+  } else {
+    renderRegisterButton();
+  }
+
+  // Слушаем изменения localStorage (если пользователь зарегистрируется в другой вкладке)
+  window.addEventListener('storage', (e) => {
+    if (['user', 'profile', 'currentUser', 'burmalda_user', 'gotv_user'].includes(e.key)) {
+      const newProfile = getProfile();
+      if (newProfile) renderProfile(newProfile);
+      else renderRegisterButton();
+    }
+  });
+
+  // ========== FIREBASE CONFIG ==========
+  const firebaseConfig = {
+    apiKey: "AIzaSyDEMO_KEY_REPLACE_THIS",
+    authDomain: "gotv-chat.firebaseapp.com",
+    databaseURL: "https://gotv-chat-default-rtdb.firebaseio.com",
+    projectId: "gotv-chat",
+    storageBucket: "gotv-chat.appspot.com",
+    messagingSenderId: "123456789",
+    appId: "1:123456789:web:abcdef123456"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+  const chatRef = db.ref('chat/burmalda_major_2026');
+
+  const chatMessages = document.getElementById('chatMessages');
+  const chatInput = document.getElementById('chatInput');
+  const chatStatus = document.getElementById('chatStatus');
+  const chatCount = document.getElementById('chatCount');
+
+  let isConnected = false;
+  let userColors = {};
+
+  function getUserColor(name) {
+    if (!userColors[name]) {
+      const colors = ['#ff6b6b', '#667eea', '#11998e', '#f093fb', '#4facfe', '#fa709a', '#30cfd0', '#a8edea', '#764ba2', '#ee0979', '#ffd93d', '#6bcf7f'];
+      let hash = 0;
+      for (let i = 0; i < name.length; i++) {
+        hash = name.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      userColors[name] = colors[Math.abs(hash) % colors.length];
+    }
+    return userColors[name];
+  }
+
+  function addMessageToChat(data) {
+    const msg = document.createElement('div');
+    msg.className = 'chat-msg';
+    const time = new Date(data.timestamp).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    msg.innerHTML = `
+      <span class="chat-user" style="color:${getUserColor(data.name)}">${data.name}:</span>
+      <span class="chat-text">${data.text}</span>
+      <span class="chat-time">${time}</span>
+    `;
+    chatMessages.appendChild(msg);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    while (chatMessages.children.length > 100) {
+      chatMessages.removeChild(chatMessages.firstChild);
+    }
+  }
+
+  chatRef.limitToLast(50).on('child_added', (snapshot) => {
+    addMessageToChat(snapshot.val());
+  });
+
+  const connectedRef = db.ref('.info/connected');
+  connectedRef.on('value', (snap) => {
+    if (snap.val() === true) {
+      isConnected = true;
+      chatStatus.textContent = '✓ Подключено к чату';
+      chatStatus.classList.add('connected');
+      chatInput.disabled = false;
+      chatInput.placeholder = 'Формат: имя: сообщение';
+    } else {
+      isConnected = false;
+      chatStatus.textContent = '✗ Отключено. Проверьте настройки Firebase.';
+      chatStatus.classList.remove('connected');
+      chatInput.disabled = true;
+    }
+  });
+
+  chatInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && chatInput.value.trim() && isConnected) {
+      const value = chatInput.value.trim();
+      const colonIndex = value.indexOf(':');
+
+      if (colonIndex === -1) {
+        alert('Формат: имя: сообщение\nПример: gamer_pro: привет всем!');
+        return;
+      }
+
+      const name = value.substring(0, colonIndex).trim();
+      const text = value.substring(colonIndex + 1).trim();
+
+      if (!name || !text) {
+        alert('Введите имя и сообщение');
+        return;
+      }
+
+      if (text.length > 200) {
+        alert('Сообщение слишком длинное (макс. 200 символов)');
+        return;
+      }
+
+      chatRef.push({
+        name: name,
+        text: text,
+        timestamp: Date.now()
+      });
+
+      chatInput.value = '';
+    }
+  });
+
+  let onlineUsers = 0;
+  setInterval(() => {
+    onlineUsers = Math.floor(Math.random() * 50) + 150;
+    chatCount.textContent = onlineUsers.toLocaleString('ru-RU') + ' в чате';
+  }, 5000);
+
+  // ========== LIKE / DISLIKE ==========
+  const likeBtn = document.getElementById('likeBtn');
+  const dislikeBtn = document.getElementById('dislikeBtn');
+
+  likeBtn.addEventListener('click', () => {
+    const wasActive = likeBtn.classList.contains('active');
+    likeBtn.classList.toggle('active');
+    if (!wasActive) dislikeBtn.classList.remove('active');
+  });
+
+  dislikeBtn.addEventListener('click', () => {
+    const wasActive = dislikeBtn.classList.contains('active');
+    dislikeBtn.classList.toggle('active');
+    if (!wasActive) likeBtn.classList.remove('active');
+  });
+
+  // ========== VIEWERS COUNT (204 ± колебание) ==========
+  const viewersEl = document.getElementById('viewersCount');
+  let viewers = 204;
+  setInterval(() => {
+    viewers += Math.floor(Math.random() * 11) - 5; // ±5
+    if (viewers < 195) viewers = 195;
+    if (viewers > 215) viewers = 215;
+    viewersEl.textContent = viewers + ' ' + pluralize(viewers, ['зритель', 'зрителя', 'зрителей']);
+  }, 4000);
+
+  function pluralize(n, forms) {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod100 >= 11 && mod100 <= 19) return forms[2];
+    if (mod10 === 1) return forms[0];
+    if (mod10 >= 2 && mod10 <= 4) return forms[1];
+    return forms[2];
+  }
+
+  // ========== PLAYER FALLBACK ==========
+  const iframe = document.querySelector('.player iframe');
+  const fallback = document.getElementById('playerFallback');
+  iframe.addEventListener('error', () => {
+    iframe.style.display = 'none';
+    fallback.style.display = 'flex';
+  });
+</script>
+
+</body>
+</html>
