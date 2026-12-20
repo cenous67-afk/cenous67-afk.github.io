@@ -63,8 +63,7 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #0a0e14; }
 .delay-300 { transition-delay: 300ms; }
 html { scroll-behavior: smooth; }
 .icon-img { width: 100%; height: 100%; object-fit: contain; }
-.icon-wrapper { display: flex; align-items: center; justify-content: center; overflow: hidden; }
-
+.icon-wrapper { display: flex; align-items: center; justify-content: center; overflow: hidden; }\
 .steam-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; background: linear-gradient(180deg, #1b2838, #171a21); color: #c7d5e0; border: 1px solid rgba(102,192,244,0.35); cursor: pointer; transition: all 0.2s ease; text-decoration: none; white-space: nowrap; }
 .steam-btn:hover { background: linear-gradient(180deg, #2a475e, #1b2838); border-color: rgba(102,192,244,0.7); color: #fff; box-shadow: 0 0 20px rgba(102,192,244,0.3); transform: translateY(-1px); }
 .steam-btn img { width: 18px; height: 18px; display: block; }
@@ -87,6 +86,142 @@ html { scroll-behavior: smooth; }
 .techworks-modal h3 { font-size: 20px; font-weight: 900; color: #fff; text-transform: uppercase; margin: 0 0 12px; }
 .techworks-modal p { font-size: 14px; color: #8a93a8; line-height: 1.5; margin: 0 0 20px; }
 .techworks-modal button { background: linear-gradient(180deg, #686e7a); border: none; color: #0b0e14; padding: 10px 32px; border-radius: 8px; font-weight: 800; font-size: 13px; cursor: pointer; text-transform: uppercase; }
+
+/* ========== STREAM NOTIFICATION ========== */
+.stream-notification {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  z-index: 1000;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--live);
+  border-radius: 10px;
+  padding: 10px 14px 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  backdrop-filter: blur(12px);
+  max-width: 260px;
+  cursor: pointer;
+  animation: slideInRight .4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform .2s, box-shadow .2s;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.stream-notification:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(255,56,96,0.25);
+}
+
+.stream-notification.hiding {
+  animation: slideOutRight .3s ease forwards;
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(120%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOutRight {
+  to { opacity: 0; transform: translateX(120%); }
+}
+
+.stream-notification-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--live), #ff6b8a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.stream-notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.stream-notification-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stream-notification-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stream-notification-live {
+  background: var(--live);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stream-notification-live::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.stream-notification-close {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .2s;
+  flex-shrink: 0;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stream-notification-close:hover {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+@media (max-width: 768px) {
+  .stream-notification {
+    right: 16px;
+    left: 16px;
+    max-width: none;
+    top: 76px;
+  }
+}
 
 /* === СТИЛИ ДЛЯ СЕКЦИИ СЕРВЕРОВ И НОВОСТЕЙ === */
 .game-servers-section { 
@@ -677,6 +812,20 @@ body.upgrader-mode .disclaimer-bar { display: none; }
 @media (max-width: 1100px) { #view-upgrader .upgrader-layout { grid-template-columns: 1fr; grid-template-rows: auto auto auto; overflow-y: auto; } #view-upgrader .inventory-column, #view-upgrader .target-column { max-height: 380px; } }
 </style>
 </head>
+
+<!-- STREAM NOTIFICATION -->
+<a href="gotv.html" class="stream-notification" id="streamNotification">
+  <div class="stream-notification-icon">▶</div>
+  <div class="stream-notification-content">
+    <div class="stream-notification-title">BurmaldaMajor2026</div>
+    <div class="stream-notification-meta">
+      <span class="stream-notification-live">LIVE</span>
+      <span>Grand Final • День 3</span>
+    </div>
+  </div>
+  <button class="stream-notification-close" id="closeNotification" title="Закрыть">✕</button>
+</a>
+
 <body class="flex min-h-screen flex-col bg-[#0a0e14] text-[#8a93a8] antialiased">
 
 <header class="sticky top-0 z-50 w-full border-b border-white/10 bg-[#0a0e14]/70 backdrop-blur-md">
@@ -2036,6 +2185,30 @@ function activatePromo() {
   }, { threshold: 0.2 });
   reveals.forEach(function (el) { io.observe(el); });
 })();
+
+  // Закрытие уведомления о стриме
+  (function() {
+    const notification = document.getElementById('streamNotification');
+    const closeBtn = document.getElementById('closeNotification');
+    if (!notification || !closeBtn) return;
+
+    // Если уже закрывали — не показываем
+    if (localStorage.getItem('gotvNotificationClosed') === 'true') {
+      notification.style.display = 'none';
+      return;
+    }
+
+    // Клик по крестику — закрываем с анимацией
+    closeBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      notification.classList.add('hiding');
+      setTimeout(function() {
+        notification.style.display = 'none';
+        localStorage.setItem('gotvNotificationClosed', 'true');
+      }, 300);
+    });
+  })();
 
 /* ===== OBSERVER (АНИМАЦИИ ПОЯВЛЕНИЯ) ===== */
 const observer=new IntersectionObserver((entries)=>{
