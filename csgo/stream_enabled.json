@@ -1,1 +1,11 @@
-{"enabled": false}
+{
+  "enabled": true,
+  "stream_url": "",
+  "title": "Матч-центр IEM Katowice 2019 - прямой эфир",
+  "auto_close": 5.0,
+  "links": {
+    "steamtv": "https://cenous67-afk.github.io/gotv.html",
+    "twitch": "https://www.twitch.tv/directory/game/Counter-Strike%3A%20Global%20Offensive",
+    "gotv": "https://cenous67-afk.github.io/gotv.html"
+  }
+}
