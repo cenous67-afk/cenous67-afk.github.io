@@ -1,20 +1,19 @@
 {
   "bans": [
     {
-      "steamid": "76561198598660501",
+      "steamid": "76561198000000000",
       "type": "competitive",
-      "reason": "Использование запрещенного ПО",
-      "end_date": 1735689600,
-      "admin": "76561198111111111",
-      "timestamp": 1703635200
+      "end_date": 1735689600
     },
     {
       "steamid": "76561198000000001",
+      "type": "calibration",
+      "end_date": 1704240000
+    },
+    {
+      "steamid": "76561198598660501",
       "type": "global",
-      "reason": "Массовые нарушения",
-      "end_date": -1,
-      "admin": "76561198111111111",
-      "timestamp": 1703635200
+      "end_date": -1
     }
   ]
 }
