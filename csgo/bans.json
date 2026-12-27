@@ -1,7 +1,7 @@
 {
   "bans": [
     {
-      "steamid": "76561198000000000",
+      "steamid": "76561198598660501",
       "type": "competitive",
       "end_date": 1735689600
     },
@@ -11,7 +11,7 @@
       "end_date": 1704240000
     },
     {
-      "steamid": "76561198598660501",
+      "steamid": "76561198000000001",
       "type": "global",
       "end_date": -1
     }
